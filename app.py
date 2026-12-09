@@ -12,18 +12,13 @@ from pydantic import BaseModel, Field
 from config import (
     CHATBOT_DESC,
     CHATBOT_NAME,
-    DOC_PATH,
     ENV_PATH,
-    MIN_SIMILARITY,
     REJECTION_MESSAGE,
     STATIC_DIR,
     STATS_PATH,
-    TOP_K,
 )
-from embedding_service import load_or_create_doc_index
 from llm_service import generate_answer
-from retrieval_service import filter_results_by_similarity, retrieve_docs_by_embedding
-from speed_engine import build_exact_matchup_context, build_rag_docs_from_stats, load_stats
+from speed_engine import FORMULA_RULE_TEXT, build_exact_matchup_context, load_stats
 
 SPEED_KEYWORDS = (
     "스피드",
@@ -41,6 +36,8 @@ SPEED_KEYWORDS = (
     "종족값",
     "실수치",
     "대면",
+    "계산식",
+    "공식",
     "vs",
 )
 
@@ -57,42 +54,15 @@ def create_gemini_client() -> genai.Client:
     return genai.Client(api_key=api_key)
 
 
-def build_reference_context(retrieval_results: list[dict], exact_matchup_context: str = "") -> str:
-    reference_parts = []
-    if exact_matchup_context:
-        reference_parts.append(exact_matchup_context)
-
-    for rank, result in enumerate(retrieval_results, start=1):
-        doc = result["document"]
-        doc_id = doc["id"]
-        title = doc.get("title") or "(제목 없음)"
-        source = doc.get("source") or "(출처 없음)"
-        content = doc["content"]
-        reference_parts.append(
-            f"[참고 문서 {rank}]\n"
-            f"문서 ID: {doc_id}\n"
-            f"제목: {title}\n"
-            f"출처: {source}\n"
-            f"내용: {content}"
-        )
-    return "\n\n".join(reference_parts)
-
-
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    print(f"=== {CHATBOT_NAME} 초기화 ===")
+    print(f"=== {CHATBOT_NAME} 초기화 (원본 스탯 실시간 계산 모드) ===")
     gemini_client = create_gemini_client()
-
     stats_rows = load_stats(STATS_PATH)
-    documents = build_rag_docs_from_stats(stats_rows, DOC_PATH)
-    print("불러온 스탯 수:", len(stats_rows))
-    print("불러온 지식 문서 수:", len(documents))
+    print("불러온 원본 스탯 수:", len(stats_rows))
 
-    doc_index = load_or_create_doc_index(gemini_client, documents)
     app.state.gemini_client = gemini_client
     app.state.stats_rows = stats_rows
-    app.state.doc_index = doc_index
-    print("사용할 문서 인덱스 수:", len(doc_index))
     print(f"=== {CHATBOT_NAME} 초기화 완료 ===")
     yield
     print(f"=== {CHATBOT_NAME} 서버 종료 ===")
@@ -117,23 +87,19 @@ def ask(request: QuestionRequest):
 
     gemini_client = app.state.gemini_client
     stats_rows = app.state.stats_rows
-    doc_index = app.state.doc_index
 
     print("\n==========================")
     print("사용자 질문 :", question)
 
     exact_ctx = build_exact_matchup_context(stats_rows, question)
-    has_speed_intent = bool(exact_ctx) or any(k in question.lower() for k in SPEED_KEYWORDS)
+    has_keyword = any(k in question.lower() for k in SPEED_KEYWORDS)
 
-    retrieval_results = retrieve_docs_by_embedding(gemini_client, doc_index, question, top_k=TOP_K)
-    filtered_results = filter_results_by_similarity(retrieval_results, max(MIN_SIMILARITY, 0.58))
-
-    if not has_speed_intent or (not exact_ctx and len(filtered_results) == 0):
-        print("대면 스피드 판정과 무관하거나 근거가 부족해 생성 모델을 호출하지 않습니다.")
+    if not exact_ctx and not has_keyword:
+        print("대면 스피드 판정과 무관해 생성 모델을 호출하지 않습니다.")
         return {"answer": REJECTION_MESSAGE}
 
-    reference_context = build_reference_context(filtered_results, exact_ctx)
-    print("\n=== 생성 모델에 전달할 참고 문서 ===")
+    reference_context = exact_ctx if exact_ctx else FORMULA_RULE_TEXT
+    print("\n=== 생성 모델에 전달할 계산 데이터 ===")
     print(reference_context)
 
     try:
