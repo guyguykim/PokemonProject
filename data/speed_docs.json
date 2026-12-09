@@ -1,0 +1,1964 @@
+[
+  {
+    "id": "rule-speed-champions",
+    "title": "포켓몬 챔피언스 스피드 실수치 및 구애스카프 계산 규칙",
+    "source": "speed_engine.py",
+    "content": "포켓몬 챔피언스 스피드 실수치 공식(스탯당 최대 32 포인트): 무보정(0, 보정 1.0) = 종족값 + 20, 준속(32, 보정 1.0) = 종족값 + 52, 최속(32, 보정 1.1) = floor((종족값 + 52) * 1.1). 구애스카프 착용 시 실수치 * 1.5 후 소수점 버림(floor). 단, 이름에 '메가'가 들어가는 메가진화 포켓몬은 도구를 착용할 수 없으므로 구애스카프 조건 없이 무보정, 준속, 최속만 적용한다. 실수치가 높은 쪽이 선공하며, 같으면 동속 승부."
+  },
+  {
+    "id": "pkmn-001",
+    "title": "이상해꽃 (#3) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/3",
+    "content": "포켓몬: 이상해꽃, 도감번호: 3, 스피드 종족값: 80. 챔피언스 실수치 — 무보정: 100, 준속: 132, 최속: 145, 준속+구애스카프: 198, 최속+구애스카프: 217."
+  },
+  {
+    "id": "pkmn-002",
+    "title": "메가이상해꽃 (venusaur-mega) (#3) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/3?form=venusaur-mega",
+    "content": "포켓몬: 메가이상해꽃 (venusaur-mega), 도감번호: 3, 스피드 종족값: 80. 메가진화 개체(도구 착용 불가·스카프 미적용) — 무보정: 100, 준속: 132, 최속: 145."
+  },
+  {
+    "id": "pkmn-003",
+    "title": "리자몽 (#6) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/6",
+    "content": "포켓몬: 리자몽, 도감번호: 6, 스피드 종족값: 100. 챔피언스 실수치 — 무보정: 120, 준속: 152, 최속: 167, 준속+구애스카프: 228, 최속+구애스카프: 250."
+  },
+  {
+    "id": "pkmn-004",
+    "title": "메가리자몽X (charizard-mega-x) (#6) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/6?form=charizard-mega-x",
+    "content": "포켓몬: 메가리자몽X (charizard-mega-x), 도감번호: 6, 스피드 종족값: 100. 메가진화 개체(도구 착용 불가·스카프 미적용) — 무보정: 120, 준속: 152, 최속: 167."
+  },
+  {
+    "id": "pkmn-005",
+    "title": "메가리자몽Y (charizard-mega-y) (#6) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/6?form=charizard-mega-y",
+    "content": "포켓몬: 메가리자몽Y (charizard-mega-y), 도감번호: 6, 스피드 종족값: 100. 메가진화 개체(도구 착용 불가·스카프 미적용) — 무보정: 120, 준속: 152, 최속: 167."
+  },
+  {
+    "id": "pkmn-006",
+    "title": "거북왕 (#9) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/9",
+    "content": "포켓몬: 거북왕, 도감번호: 9, 스피드 종족값: 78. 챔피언스 실수치 — 무보정: 98, 준속: 130, 최속: 143, 준속+구애스카프: 195, 최속+구애스카프: 214."
+  },
+  {
+    "id": "pkmn-007",
+    "title": "메가거북왕 (blastoise-mega) (#9) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/9?form=blastoise-mega",
+    "content": "포켓몬: 메가거북왕 (blastoise-mega), 도감번호: 9, 스피드 종족값: 78. 메가진화 개체(도구 착용 불가·스카프 미적용) — 무보정: 98, 준속: 130, 최속: 143."
+  },
+  {
+    "id": "pkmn-008",
+    "title": "독침붕 (#15) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/15",
+    "content": "포켓몬: 독침붕, 도감번호: 15, 스피드 종족값: 75. 챔피언스 실수치 — 무보정: 95, 준속: 127, 최속: 139, 준속+구애스카프: 190, 최속+구애스카프: 208."
+  },
+  {
+    "id": "pkmn-009",
+    "title": "메가독침붕 (beedrill-mega) (#15) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/15?form=beedrill-mega",
+    "content": "포켓몬: 메가독침붕 (beedrill-mega), 도감번호: 15, 스피드 종족값: 75. 메가진화 개체(도구 착용 불가·스카프 미적용) — 무보정: 95, 준속: 127, 최속: 139."
+  },
+  {
+    "id": "pkmn-010",
+    "title": "피죤투 (#18) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/18",
+    "content": "포켓몬: 피죤투, 도감번호: 18, 스피드 종족값: 101. 챔피언스 실수치 — 무보정: 121, 준속: 153, 최속: 168, 준속+구애스카프: 229, 최속+구애스카프: 252."
+  },
+  {
+    "id": "pkmn-011",
+    "title": "메가피죤투 (pidgeot-mega) (#18) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/18?form=pidgeot-mega",
+    "content": "포켓몬: 메가피죤투 (pidgeot-mega), 도감번호: 18, 스피드 종족값: 101. 메가진화 개체(도구 착용 불가·스카프 미적용) — 무보정: 121, 준속: 153, 최속: 168."
+  },
+  {
+    "id": "pkmn-012",
+    "title": "아보크 (#24) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/24",
+    "content": "포켓몬: 아보크, 도감번호: 24, 스피드 종족값: 80. 챔피언스 실수치 — 무보정: 100, 준속: 132, 최속: 145, 준속+구애스카프: 198, 최속+구애스카프: 217."
+  },
+  {
+    "id": "pkmn-013",
+    "title": "피카츄 (#25) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/25",
+    "content": "포켓몬: 피카츄, 도감번호: 25, 스피드 종족값: 90. 챔피언스 실수치 — 무보정: 110, 준속: 142, 최속: 156, 준속+구애스카프: 213, 최속+구애스카프: 234."
+  },
+  {
+    "id": "pkmn-014",
+    "title": "라이츄 (#26) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/26",
+    "content": "포켓몬: 라이츄, 도감번호: 26, 스피드 종족값: 110. 챔피언스 실수치 — 무보정: 130, 준속: 162, 최속: 178, 준속+구애스카프: 243, 최속+구애스카프: 267."
+  },
+  {
+    "id": "pkmn-015",
+    "title": "라이츄 (알로라) (raichu-alola) (#26) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/26?form=raichu-alola",
+    "content": "포켓몬: 라이츄 (알로라) (raichu-alola), 도감번호: 26, 스피드 종족값: 110. 챔피언스 실수치 — 무보정: 130, 준속: 162, 최속: 178, 준속+구애스카프: 243, 최속+구애스카프: 267."
+  },
+  {
+    "id": "pkmn-016",
+    "title": "메가라이츄X (raichu-mega-x) (#26) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/26?form=raichu-mega-x",
+    "content": "포켓몬: 메가라이츄X (raichu-mega-x), 도감번호: 26, 스피드 종족값: 110. 메가진화 개체(도구 착용 불가·스카프 미적용) — 무보정: 130, 준속: 162, 최속: 178."
+  },
+  {
+    "id": "pkmn-017",
+    "title": "메가라이츄Y (raichu-mega-y) (#26) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/26?form=raichu-mega-y",
+    "content": "포켓몬: 메가라이츄Y (raichu-mega-y), 도감번호: 26, 스피드 종족값: 110. 메가진화 개체(도구 착용 불가·스카프 미적용) — 무보정: 130, 준속: 162, 최속: 178."
+  },
+  {
+    "id": "pkmn-018",
+    "title": "픽시 (#36) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/36",
+    "content": "포켓몬: 픽시, 도감번호: 36, 스피드 종족값: 60. 챔피언스 실수치 — 무보정: 80, 준속: 112, 최속: 123, 준속+구애스카프: 168, 최속+구애스카프: 184."
+  },
+  {
+    "id": "pkmn-019",
+    "title": "메가픽시 (clefable-mega) (#36) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/36?form=clefable-mega",
+    "content": "포켓몬: 메가픽시 (clefable-mega), 도감번호: 36, 스피드 종족값: 60. 메가진화 개체(도구 착용 불가·스카프 미적용) — 무보정: 80, 준속: 112, 최속: 123."
+  },
+  {
+    "id": "pkmn-020",
+    "title": "나인테일 (#38) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/38",
+    "content": "포켓몬: 나인테일, 도감번호: 38, 스피드 종족값: 100. 챔피언스 실수치 — 무보정: 120, 준속: 152, 최속: 167, 준속+구애스카프: 228, 최속+구애스카프: 250."
+  },
+  {
+    "id": "pkmn-021",
+    "title": "나인테일 (알로라) (ninetales-alola) (#38) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/38?form=ninetales-alola",
+    "content": "포켓몬: 나인테일 (알로라) (ninetales-alola), 도감번호: 38, 스피드 종족값: 100. 챔피언스 실수치 — 무보정: 120, 준속: 152, 최속: 167, 준속+구애스카프: 228, 최속+구애스카프: 250."
+  },
+  {
+    "id": "pkmn-022",
+    "title": "라플레시아 (#45) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/45",
+    "content": "포켓몬: 라플레시아, 도감번호: 45, 스피드 종족값: 50. 챔피언스 실수치 — 무보정: 70, 준속: 102, 최속: 112, 준속+구애스카프: 153, 최속+구애스카프: 168."
+  },
+  {
+    "id": "pkmn-023",
+    "title": "윈디 (#59) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/59",
+    "content": "포켓몬: 윈디, 도감번호: 59, 스피드 종족값: 95. 챔피언스 실수치 — 무보정: 115, 준속: 147, 최속: 161, 준속+구애스카프: 220, 최속+구애스카프: 241."
+  },
+  {
+    "id": "pkmn-024",
+    "title": "윈디 (히스이) (arcanine-hisui) (#59) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/59?form=arcanine-hisui",
+    "content": "포켓몬: 윈디 (히스이) (arcanine-hisui), 도감번호: 59, 스피드 종족값: 95. 챔피언스 실수치 — 무보정: 115, 준속: 147, 최속: 161, 준속+구애스카프: 220, 최속+구애스카프: 241."
+  },
+  {
+    "id": "pkmn-025",
+    "title": "후딘 (#65) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/65",
+    "content": "포켓몬: 후딘, 도감번호: 65, 스피드 종족값: 120. 챔피언스 실수치 — 무보정: 140, 준속: 172, 최속: 189, 준속+구애스카프: 258, 최속+구애스카프: 283."
+  },
+  {
+    "id": "pkmn-026",
+    "title": "메가후딘 (alakazam-mega) (#65) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/65?form=alakazam-mega",
+    "content": "포켓몬: 메가후딘 (alakazam-mega), 도감번호: 65, 스피드 종족값: 120. 메가진화 개체(도구 착용 불가·스카프 미적용) — 무보정: 140, 준속: 172, 최속: 189."
+  },
+  {
+    "id": "pkmn-027",
+    "title": "괴력몬 (#68) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/68",
+    "content": "포켓몬: 괴력몬, 도감번호: 68, 스피드 종족값: 55. 챔피언스 실수치 — 무보정: 75, 준속: 107, 최속: 117, 준속+구애스카프: 160, 최속+구애스카프: 175."
+  },
+  {
+    "id": "pkmn-028",
+    "title": "우츠보트 (#71) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/71",
+    "content": "포켓몬: 우츠보트, 도감번호: 71, 스피드 종족값: 70. 챔피언스 실수치 — 무보정: 90, 준속: 122, 최속: 134, 준속+구애스카프: 183, 최속+구애스카프: 201."
+  },
+  {
+    "id": "pkmn-029",
+    "title": "메가우츠보트 (victreebel-mega) (#71) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/71?form=victreebel-mega",
+    "content": "포켓몬: 메가우츠보트 (victreebel-mega), 도감번호: 71, 스피드 종족값: 70. 메가진화 개체(도구 착용 불가·스카프 미적용) — 무보정: 90, 준속: 122, 최속: 134."
+  },
+  {
+    "id": "pkmn-030",
+    "title": "야도란 (#80) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/80",
+    "content": "포켓몬: 야도란, 도감번호: 80, 스피드 종족값: 30. 챔피언스 실수치 — 무보정: 50, 준속: 82, 최속: 90, 준속+구애스카프: 123, 최속+구애스카프: 135."
+  },
+  {
+    "id": "pkmn-031",
+    "title": "야도란 (가라르) (slowbro-galar) (#80) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/80?form=slowbro-galar",
+    "content": "포켓몬: 야도란 (가라르) (slowbro-galar), 도감번호: 80, 스피드 종족값: 30. 챔피언스 실수치 — 무보정: 50, 준속: 82, 최속: 90, 준속+구애스카프: 123, 최속+구애스카프: 135."
+  },
+  {
+    "id": "pkmn-032",
+    "title": "메가야도란 (slowbro-mega) (#80) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/80?form=slowbro-mega",
+    "content": "포켓몬: 메가야도란 (slowbro-mega), 도감번호: 80, 스피드 종족값: 30. 메가진화 개체(도구 착용 불가·스카프 미적용) — 무보정: 50, 준속: 82, 최속: 90."
+  },
+  {
+    "id": "pkmn-033",
+    "title": "팬텀 (#94) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/94",
+    "content": "포켓몬: 팬텀, 도감번호: 94, 스피드 종족값: 110. 챔피언스 실수치 — 무보정: 130, 준속: 162, 최속: 178, 준속+구애스카프: 243, 최속+구애스카프: 267."
+  },
+  {
+    "id": "pkmn-034",
+    "title": "메가팬텀 (gengar-mega) (#94) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/94?form=gengar-mega",
+    "content": "포켓몬: 메가팬텀 (gengar-mega), 도감번호: 94, 스피드 종족값: 110. 메가진화 개체(도구 착용 불가·스카프 미적용) — 무보정: 130, 준속: 162, 최속: 178."
+  },
+  {
+    "id": "pkmn-035",
+    "title": "캥카 (#115) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/115",
+    "content": "포켓몬: 캥카, 도감번호: 115, 스피드 종족값: 90. 챔피언스 실수치 — 무보정: 110, 준속: 142, 최속: 156, 준속+구애스카프: 213, 최속+구애스카프: 234."
+  },
+  {
+    "id": "pkmn-036",
+    "title": "메가캥카 (kangaskhan-mega) (#115) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/115?form=kangaskhan-mega",
+    "content": "포켓몬: 메가캥카 (kangaskhan-mega), 도감번호: 115, 스피드 종족값: 90. 메가진화 개체(도구 착용 불가·스카프 미적용) — 무보정: 110, 준속: 142, 최속: 156."
+  },
+  {
+    "id": "pkmn-037",
+    "title": "아쿠스타 (#121) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/121",
+    "content": "포켓몬: 아쿠스타, 도감번호: 121, 스피드 종족값: 115. 챔피언스 실수치 — 무보정: 135, 준속: 167, 최속: 183, 준속+구애스카프: 250, 최속+구애스카프: 274."
+  },
+  {
+    "id": "pkmn-038",
+    "title": "메가아쿠스타 (starmie-mega) (#121) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/121?form=starmie-mega",
+    "content": "포켓몬: 메가아쿠스타 (starmie-mega), 도감번호: 121, 스피드 종족값: 115. 메가진화 개체(도구 착용 불가·스카프 미적용) — 무보정: 135, 준속: 167, 최속: 183."
+  },
+  {
+    "id": "pkmn-039",
+    "title": "쁘사이저 (#127) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/127",
+    "content": "포켓몬: 쁘사이저, 도감번호: 127, 스피드 종족값: 85. 챔피언스 실수치 — 무보정: 105, 준속: 137, 최속: 150, 준속+구애스카프: 205, 최속+구애스카프: 225."
+  },
+  {
+    "id": "pkmn-040",
+    "title": "메가쁘사이저 (pinsir-mega) (#127) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/127?form=pinsir-mega",
+    "content": "포켓몬: 메가쁘사이저 (pinsir-mega), 도감번호: 127, 스피드 종족값: 85. 메가진화 개체(도구 착용 불가·스카프 미적용) — 무보정: 105, 준속: 137, 최속: 150."
+  },
+  {
+    "id": "pkmn-041",
+    "title": "켄타로스 (#128) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/128",
+    "content": "포켓몬: 켄타로스, 도감번호: 128, 스피드 종족값: 110. 챔피언스 실수치 — 무보정: 130, 준속: 162, 최속: 178, 준속+구애스카프: 243, 최속+구애스카프: 267."
+  },
+  {
+    "id": "pkmn-042",
+    "title": "켄타로스 (팔데아 투지) (tauros-paldea-combat-breed) (#128) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/128?form=tauros-paldea-combat-breed",
+    "content": "포켓몬: 켄타로스 (팔데아 투지) (tauros-paldea-combat-breed), 도감번호: 128, 스피드 종족값: 110. 챔피언스 실수치 — 무보정: 130, 준속: 162, 최속: 178, 준속+구애스카프: 243, 최속+구애스카프: 267."
+  },
+  {
+    "id": "pkmn-043",
+    "title": "켄타로스 (팔데아 화염) (tauros-paldea-blaze-breed) (#128) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/128?form=tauros-paldea-blaze-breed",
+    "content": "포켓몬: 켄타로스 (팔데아 화염) (tauros-paldea-blaze-breed), 도감번호: 128, 스피드 종족값: 110. 챔피언스 실수치 — 무보정: 130, 준속: 162, 최속: 178, 준속+구애스카프: 243, 최속+구애스카프: 267."
+  },
+  {
+    "id": "pkmn-044",
+    "title": "켄타로스 (팔데아 물결) (tauros-paldea-aqua-breed) (#128) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/128?form=tauros-paldea-aqua-breed",
+    "content": "포켓몬: 켄타로스 (팔데아 물결) (tauros-paldea-aqua-breed), 도감번호: 128, 스피드 종족값: 110. 챔피언스 실수치 — 무보정: 130, 준속: 162, 최속: 178, 준속+구애스카프: 243, 최속+구애스카프: 267."
+  },
+  {
+    "id": "pkmn-045",
+    "title": "갸라도스 (#130) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/130",
+    "content": "포켓몬: 갸라도스, 도감번호: 130, 스피드 종족값: 81. 챔피언스 실수치 — 무보정: 101, 준속: 133, 최속: 146, 준속+구애스카프: 199, 최속+구애스카프: 219."
+  },
+  {
+    "id": "pkmn-046",
+    "title": "메가갸라도스 (gyarados-mega) (#130) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/130?form=gyarados-mega",
+    "content": "포켓몬: 메가갸라도스 (gyarados-mega), 도감번호: 130, 스피드 종족값: 81. 메가진화 개체(도구 착용 불가·스카프 미적용) — 무보정: 101, 준속: 133, 최속: 146."
+  },
+  {
+    "id": "pkmn-047",
+    "title": "메타몽 (#132) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/132",
+    "content": "포켓몬: 메타몽, 도감번호: 132, 스피드 종족값: 48. 챔피언스 실수치 — 무보정: 68, 준속: 100, 최속: 110, 준속+구애스카프: 150, 최속+구애스카프: 165."
+  },
+  {
+    "id": "pkmn-048",
+    "title": "샤미드 (#134) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/134",
+    "content": "포켓몬: 샤미드, 도감번호: 134, 스피드 종족값: 65. 챔피언스 실수치 — 무보정: 85, 준속: 117, 최속: 128, 준속+구애스카프: 175, 최속+구애스카프: 192."
+  },
+  {
+    "id": "pkmn-049",
+    "title": "쥬피썬더 (#135) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/135",
+    "content": "포켓몬: 쥬피썬더, 도감번호: 135, 스피드 종족값: 130. 챔피언스 실수치 — 무보정: 150, 준속: 182, 최속: 200, 준속+구애스카프: 273, 최속+구애스카프: 300."
+  },
+  {
+    "id": "pkmn-050",
+    "title": "부스터 (#136) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/136",
+    "content": "포켓몬: 부스터, 도감번호: 136, 스피드 종족값: 65. 챔피언스 실수치 — 무보정: 85, 준속: 117, 최속: 128, 준속+구애스카프: 175, 최속+구애스카프: 192."
+  },
+  {
+    "id": "pkmn-051",
+    "title": "프테라 (#142) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/142",
+    "content": "포켓몬: 프테라, 도감번호: 142, 스피드 종족값: 130. 챔피언스 실수치 — 무보정: 150, 준속: 182, 최속: 200, 준속+구애스카프: 273, 최속+구애스카프: 300."
+  },
+  {
+    "id": "pkmn-052",
+    "title": "메가프테라 (aerodactyl-mega) (#142) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/142?form=aerodactyl-mega",
+    "content": "포켓몬: 메가프테라 (aerodactyl-mega), 도감번호: 142, 스피드 종족값: 130. 메가진화 개체(도구 착용 불가·스카프 미적용) — 무보정: 150, 준속: 182, 최속: 200."
+  },
+  {
+    "id": "pkmn-053",
+    "title": "잠만보 (#143) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/143",
+    "content": "포켓몬: 잠만보, 도감번호: 143, 스피드 종족값: 30. 챔피언스 실수치 — 무보정: 50, 준속: 82, 최속: 90, 준속+구애스카프: 123, 최속+구애스카프: 135."
+  },
+  {
+    "id": "pkmn-054",
+    "title": "망나뇽 (#149) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/149",
+    "content": "포켓몬: 망나뇽, 도감번호: 149, 스피드 종족값: 80. 챔피언스 실수치 — 무보정: 100, 준속: 132, 최속: 145, 준속+구애스카프: 198, 최속+구애스카프: 217."
+  },
+  {
+    "id": "pkmn-055",
+    "title": "메가망나뇽 (dragonite-mega) (#149) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/149?form=dragonite-mega",
+    "content": "포켓몬: 메가망나뇽 (dragonite-mega), 도감번호: 149, 스피드 종족값: 80. 메가진화 개체(도구 착용 불가·스카프 미적용) — 무보정: 100, 준속: 132, 최속: 145."
+  },
+  {
+    "id": "pkmn-056",
+    "title": "메가니움 (#154) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/154",
+    "content": "포켓몬: 메가니움, 도감번호: 154, 스피드 종족값: 80. 메가진화 개체(도구 착용 불가·스카프 미적용) — 무보정: 100, 준속: 132, 최속: 145."
+  },
+  {
+    "id": "pkmn-057",
+    "title": "메가메가니움 (meganium-mega) (#154) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/154?form=meganium-mega",
+    "content": "포켓몬: 메가메가니움 (meganium-mega), 도감번호: 154, 스피드 종족값: 80. 메가진화 개체(도구 착용 불가·스카프 미적용) — 무보정: 100, 준속: 132, 최속: 145."
+  },
+  {
+    "id": "pkmn-058",
+    "title": "블레이범 (#157) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/157",
+    "content": "포켓몬: 블레이범, 도감번호: 157, 스피드 종족값: 100. 챔피언스 실수치 — 무보정: 120, 준속: 152, 최속: 167, 준속+구애스카프: 228, 최속+구애스카프: 250."
+  },
+  {
+    "id": "pkmn-059",
+    "title": "블레이범 (히스이) (typhlosion-hisui) (#157) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/157?form=typhlosion-hisui",
+    "content": "포켓몬: 블레이범 (히스이) (typhlosion-hisui), 도감번호: 157, 스피드 종족값: 100. 챔피언스 실수치 — 무보정: 120, 준속: 152, 최속: 167, 준속+구애스카프: 228, 최속+구애스카프: 250."
+  },
+  {
+    "id": "pkmn-060",
+    "title": "장크로다일 (#160) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/160",
+    "content": "포켓몬: 장크로다일, 도감번호: 160, 스피드 종족값: 78. 챔피언스 실수치 — 무보정: 98, 준속: 130, 최속: 143, 준속+구애스카프: 195, 최속+구애스카프: 214."
+  },
+  {
+    "id": "pkmn-061",
+    "title": "메가장크로다일 (feraligatr-mega) (#160) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/160?form=feraligatr-mega",
+    "content": "포켓몬: 메가장크로다일 (feraligatr-mega), 도감번호: 160, 스피드 종족값: 78. 메가진화 개체(도구 착용 불가·스카프 미적용) — 무보정: 98, 준속: 130, 최속: 143."
+  },
+  {
+    "id": "pkmn-062",
+    "title": "아리아도스 (#168) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/168",
+    "content": "포켓몬: 아리아도스, 도감번호: 168, 스피드 종족값: 40. 챔피언스 실수치 — 무보정: 60, 준속: 92, 최속: 101, 준속+구애스카프: 138, 최속+구애스카프: 151."
+  },
+  {
+    "id": "pkmn-063",
+    "title": "전룡 (#181) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/181",
+    "content": "포켓몬: 전룡, 도감번호: 181, 스피드 종족값: 55. 챔피언스 실수치 — 무보정: 75, 준속: 107, 최속: 117, 준속+구애스카프: 160, 최속+구애스카프: 175."
+  },
+  {
+    "id": "pkmn-064",
+    "title": "메가전룡 (ampharos-mega) (#181) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/181?form=ampharos-mega",
+    "content": "포켓몬: 메가전룡 (ampharos-mega), 도감번호: 181, 스피드 종족값: 55. 메가진화 개체(도구 착용 불가·스카프 미적용) — 무보정: 75, 준속: 107, 최속: 117."
+  },
+  {
+    "id": "pkmn-065",
+    "title": "마릴리 (#184) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/184",
+    "content": "포켓몬: 마릴리, 도감번호: 184, 스피드 종족값: 50. 챔피언스 실수치 — 무보정: 70, 준속: 102, 최속: 112, 준속+구애스카프: 153, 최속+구애스카프: 168."
+  },
+  {
+    "id": "pkmn-066",
+    "title": "왕구리 (#186) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/186",
+    "content": "포켓몬: 왕구리, 도감번호: 186, 스피드 종족값: 70. 챔피언스 실수치 — 무보정: 90, 준속: 122, 최속: 134, 준속+구애스카프: 183, 최속+구애스카프: 201."
+  },
+  {
+    "id": "pkmn-067",
+    "title": "에브이 (#196) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/196",
+    "content": "포켓몬: 에브이, 도감번호: 196, 스피드 종족값: 110. 챔피언스 실수치 — 무보정: 130, 준속: 162, 최속: 178, 준속+구애스카프: 243, 최속+구애스카프: 267."
+  },
+  {
+    "id": "pkmn-068",
+    "title": "블래키 (#197) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/197",
+    "content": "포켓몬: 블래키, 도감번호: 197, 스피드 종족값: 65. 챔피언스 실수치 — 무보정: 85, 준속: 117, 최속: 128, 준속+구애스카프: 175, 최속+구애스카프: 192."
+  },
+  {
+    "id": "pkmn-069",
+    "title": "야도킹 (#199) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/199",
+    "content": "포켓몬: 야도킹, 도감번호: 199, 스피드 종족값: 30. 챔피언스 실수치 — 무보정: 50, 준속: 82, 최속: 90, 준속+구애스카프: 123, 최속+구애스카프: 135."
+  },
+  {
+    "id": "pkmn-070",
+    "title": "야도킹 (가라르) (slowking-galar) (#199) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/199?form=slowking-galar",
+    "content": "포켓몬: 야도킹 (가라르) (slowking-galar), 도감번호: 199, 스피드 종족값: 30. 챔피언스 실수치 — 무보정: 50, 준속: 82, 최속: 90, 준속+구애스카프: 123, 최속+구애스카프: 135."
+  },
+  {
+    "id": "pkmn-071",
+    "title": "쏘콘 (#205) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/205",
+    "content": "포켓몬: 쏘콘, 도감번호: 205, 스피드 종족값: 40. 챔피언스 실수치 — 무보정: 60, 준속: 92, 최속: 101, 준속+구애스카프: 138, 최속+구애스카프: 151."
+  },
+  {
+    "id": "pkmn-072",
+    "title": "강철톤 (#208) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/208",
+    "content": "포켓몬: 강철톤, 도감번호: 208, 스피드 종족값: 30. 챔피언스 실수치 — 무보정: 50, 준속: 82, 최속: 90, 준속+구애스카프: 123, 최속+구애스카프: 135."
+  },
+  {
+    "id": "pkmn-073",
+    "title": "메가강철톤 (steelix-mega) (#208) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/208?form=steelix-mega",
+    "content": "포켓몬: 메가강철톤 (steelix-mega), 도감번호: 208, 스피드 종족값: 30. 메가진화 개체(도구 착용 불가·스카프 미적용) — 무보정: 50, 준속: 82, 최속: 90."
+  },
+  {
+    "id": "pkmn-074",
+    "title": "침바루 (#211) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/211",
+    "content": "포켓몬: 침바루, 도감번호: 211, 스피드 종족값: 85. 챔피언스 실수치 — 무보정: 105, 준속: 137, 최속: 150, 준속+구애스카프: 205, 최속+구애스카프: 225."
+  },
+  {
+    "id": "pkmn-075",
+    "title": "핫삼 (#212) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/212",
+    "content": "포켓몬: 핫삼, 도감번호: 212, 스피드 종족값: 65. 챔피언스 실수치 — 무보정: 85, 준속: 117, 최속: 128, 준속+구애스카프: 175, 최속+구애스카프: 192."
+  },
+  {
+    "id": "pkmn-076",
+    "title": "메가핫삼 (scizor-mega) (#212) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/212?form=scizor-mega",
+    "content": "포켓몬: 메가핫삼 (scizor-mega), 도감번호: 212, 스피드 종족값: 65. 메가진화 개체(도구 착용 불가·스카프 미적용) — 무보정: 85, 준속: 117, 최속: 128."
+  },
+  {
+    "id": "pkmn-077",
+    "title": "헤라크로스 (#214) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/214",
+    "content": "포켓몬: 헤라크로스, 도감번호: 214, 스피드 종족값: 85. 챔피언스 실수치 — 무보정: 105, 준속: 137, 최속: 150, 준속+구애스카프: 205, 최속+구애스카프: 225."
+  },
+  {
+    "id": "pkmn-078",
+    "title": "메가헤라크로스 (heracross-mega) (#214) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/214?form=heracross-mega",
+    "content": "포켓몬: 메가헤라크로스 (heracross-mega), 도감번호: 214, 스피드 종족값: 85. 메가진화 개체(도구 착용 불가·스카프 미적용) — 무보정: 105, 준속: 137, 최속: 150."
+  },
+  {
+    "id": "pkmn-079",
+    "title": "무장조 (#227) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/227",
+    "content": "포켓몬: 무장조, 도감번호: 227, 스피드 종족값: 70. 챔피언스 실수치 — 무보정: 90, 준속: 122, 최속: 134, 준속+구애스카프: 183, 최속+구애스카프: 201."
+  },
+  {
+    "id": "pkmn-080",
+    "title": "메가무장조 (skarmory-mega) (#227) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/227?form=skarmory-mega",
+    "content": "포켓몬: 메가무장조 (skarmory-mega), 도감번호: 227, 스피드 종족값: 70. 메가진화 개체(도구 착용 불가·스카프 미적용) — 무보정: 90, 준속: 122, 최속: 134."
+  },
+  {
+    "id": "pkmn-081",
+    "title": "헬가 (#229) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/229",
+    "content": "포켓몬: 헬가, 도감번호: 229, 스피드 종족값: 95. 챔피언스 실수치 — 무보정: 115, 준속: 147, 최속: 161, 준속+구애스카프: 220, 최속+구애스카프: 241."
+  },
+  {
+    "id": "pkmn-082",
+    "title": "메가헬가 (houndoom-mega) (#229) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/229?form=houndoom-mega",
+    "content": "포켓몬: 메가헬가 (houndoom-mega), 도감번호: 229, 스피드 종족값: 95. 메가진화 개체(도구 착용 불가·스카프 미적용) — 무보정: 115, 준속: 147, 최속: 161."
+  },
+  {
+    "id": "pkmn-083",
+    "title": "마기라스 (#248) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/248",
+    "content": "포켓몬: 마기라스, 도감번호: 248, 스피드 종족값: 61. 챔피언스 실수치 — 무보정: 81, 준속: 113, 최속: 124, 준속+구애스카프: 169, 최속+구애스카프: 186."
+  },
+  {
+    "id": "pkmn-084",
+    "title": "메가마기라스 (tyranitar-mega) (#248) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/248?form=tyranitar-mega",
+    "content": "포켓몬: 메가마기라스 (tyranitar-mega), 도감번호: 248, 스피드 종족값: 61. 메가진화 개체(도구 착용 불가·스카프 미적용) — 무보정: 81, 준속: 113, 최속: 124."
+  },
+  {
+    "id": "pkmn-085",
+    "title": "나무킹 (#254) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/254",
+    "content": "포켓몬: 나무킹, 도감번호: 254, 스피드 종족값: 120. 챔피언스 실수치 — 무보정: 140, 준속: 172, 최속: 189, 준속+구애스카프: 258, 최속+구애스카프: 283."
+  },
+  {
+    "id": "pkmn-086",
+    "title": "메가나무킹 (sceptile-mega) (#254) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/254?form=sceptile-mega",
+    "content": "포켓몬: 메가나무킹 (sceptile-mega), 도감번호: 254, 스피드 종족값: 120. 메가진화 개체(도구 착용 불가·스카프 미적용) — 무보정: 140, 준속: 172, 최속: 189."
+  },
+  {
+    "id": "pkmn-087",
+    "title": "번치코 (#257) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/257",
+    "content": "포켓몬: 번치코, 도감번호: 257, 스피드 종족값: 80. 챔피언스 실수치 — 무보정: 100, 준속: 132, 최속: 145, 준속+구애스카프: 198, 최속+구애스카프: 217."
+  },
+  {
+    "id": "pkmn-088",
+    "title": "메가번치코 (blaziken-mega) (#257) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/257?form=blaziken-mega",
+    "content": "포켓몬: 메가번치코 (blaziken-mega), 도감번호: 257, 스피드 종족값: 80. 메가진화 개체(도구 착용 불가·스카프 미적용) — 무보정: 100, 준속: 132, 최속: 145."
+  },
+  {
+    "id": "pkmn-089",
+    "title": "대짱이 (#260) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/260",
+    "content": "포켓몬: 대짱이, 도감번호: 260, 스피드 종족값: 60. 챔피언스 실수치 — 무보정: 80, 준속: 112, 최속: 123, 준속+구애스카프: 168, 최속+구애스카프: 184."
+  },
+  {
+    "id": "pkmn-090",
+    "title": "메가대짱이 (swampert-mega) (#260) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/260?form=swampert-mega",
+    "content": "포켓몬: 메가대짱이 (swampert-mega), 도감번호: 260, 스피드 종족값: 60. 메가진화 개체(도구 착용 불가·스카프 미적용) — 무보정: 80, 준속: 112, 최속: 123."
+  },
+  {
+    "id": "pkmn-091",
+    "title": "패리퍼 (#279) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/279",
+    "content": "포켓몬: 패리퍼, 도감번호: 279, 스피드 종족값: 65. 챔피언스 실수치 — 무보정: 85, 준속: 117, 최속: 128, 준속+구애스카프: 175, 최속+구애스카프: 192."
+  },
+  {
+    "id": "pkmn-092",
+    "title": "가디안 (#282) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/282",
+    "content": "포켓몬: 가디안, 도감번호: 282, 스피드 종족값: 80. 챔피언스 실수치 — 무보정: 100, 준속: 132, 최속: 145, 준속+구애스카프: 198, 최속+구애스카프: 217."
+  },
+  {
+    "id": "pkmn-093",
+    "title": "메가가디안 (gardevoir-mega) (#282) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/282?form=gardevoir-mega",
+    "content": "포켓몬: 메가가디안 (gardevoir-mega), 도감번호: 282, 스피드 종족값: 80. 메가진화 개체(도구 착용 불가·스카프 미적용) — 무보정: 100, 준속: 132, 최속: 145."
+  },
+  {
+    "id": "pkmn-094",
+    "title": "깜까미 (#302) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/302",
+    "content": "포켓몬: 깜까미, 도감번호: 302, 스피드 종족값: 50. 챔피언스 실수치 — 무보정: 70, 준속: 102, 최속: 112, 준속+구애스카프: 153, 최속+구애스카프: 168."
+  },
+  {
+    "id": "pkmn-095",
+    "title": "메가깜까미 (sableye-mega) (#302) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/302?form=sableye-mega",
+    "content": "포켓몬: 메가깜까미 (sableye-mega), 도감번호: 302, 스피드 종족값: 50. 메가진화 개체(도구 착용 불가·스카프 미적용) — 무보정: 70, 준속: 102, 최속: 112."
+  },
+  {
+    "id": "pkmn-096",
+    "title": "입치트 (#303) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/303",
+    "content": "포켓몬: 입치트, 도감번호: 303, 스피드 종족값: 50. 챔피언스 실수치 — 무보정: 70, 준속: 102, 최속: 112, 준속+구애스카프: 153, 최속+구애스카프: 168."
+  },
+  {
+    "id": "pkmn-097",
+    "title": "메가입치트 (mawile-mega) (#303) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/303?form=mawile-mega",
+    "content": "포켓몬: 메가입치트 (mawile-mega), 도감번호: 303, 스피드 종족값: 50. 메가진화 개체(도구 착용 불가·스카프 미적용) — 무보정: 70, 준속: 102, 최속: 112."
+  },
+  {
+    "id": "pkmn-098",
+    "title": "보스로라 (#306) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/306",
+    "content": "포켓몬: 보스로라, 도감번호: 306, 스피드 종족값: 50. 챔피언스 실수치 — 무보정: 70, 준속: 102, 최속: 112, 준속+구애스카프: 153, 최속+구애스카프: 168."
+  },
+  {
+    "id": "pkmn-099",
+    "title": "메가보스로라 (aggron-mega) (#306) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/306?form=aggron-mega",
+    "content": "포켓몬: 메가보스로라 (aggron-mega), 도감번호: 306, 스피드 종족값: 50. 메가진화 개체(도구 착용 불가·스카프 미적용) — 무보정: 70, 준속: 102, 최속: 112."
+  },
+  {
+    "id": "pkmn-100",
+    "title": "요가램 (#308) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/308",
+    "content": "포켓몬: 요가램, 도감번호: 308, 스피드 종족값: 80. 챔피언스 실수치 — 무보정: 100, 준속: 132, 최속: 145, 준속+구애스카프: 198, 최속+구애스카프: 217."
+  },
+  {
+    "id": "pkmn-101",
+    "title": "메가요가램 (medicham-mega) (#308) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/308?form=medicham-mega",
+    "content": "포켓몬: 메가요가램 (medicham-mega), 도감번호: 308, 스피드 종족값: 80. 메가진화 개체(도구 착용 불가·스카프 미적용) — 무보정: 100, 준속: 132, 최속: 145."
+  },
+  {
+    "id": "pkmn-102",
+    "title": "썬더볼트 (#310) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/310",
+    "content": "포켓몬: 썬더볼트, 도감번호: 310, 스피드 종족값: 105. 챔피언스 실수치 — 무보정: 125, 준속: 157, 최속: 172, 준속+구애스카프: 235, 최속+구애스카프: 258."
+  },
+  {
+    "id": "pkmn-103",
+    "title": "메가썬더볼트 (manectric-mega) (#310) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/310?form=manectric-mega",
+    "content": "포켓몬: 메가썬더볼트 (manectric-mega), 도감번호: 310, 스피드 종족값: 105. 메가진화 개체(도구 착용 불가·스카프 미적용) — 무보정: 125, 준속: 157, 최속: 172."
+  },
+  {
+    "id": "pkmn-104",
+    "title": "샤크니아 (#319) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/319",
+    "content": "포켓몬: 샤크니아, 도감번호: 319, 스피드 종족값: 95. 챔피언스 실수치 — 무보정: 115, 준속: 147, 최속: 161, 준속+구애스카프: 220, 최속+구애스카프: 241."
+  },
+  {
+    "id": "pkmn-105",
+    "title": "메가샤크니아 (sharpedo-mega) (#319) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/319?form=sharpedo-mega",
+    "content": "포켓몬: 메가샤크니아 (sharpedo-mega), 도감번호: 319, 스피드 종족값: 95. 메가진화 개체(도구 착용 불가·스카프 미적용) — 무보정: 115, 준속: 147, 최속: 161."
+  },
+  {
+    "id": "pkmn-106",
+    "title": "폭타 (#323) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/323",
+    "content": "포켓몬: 폭타, 도감번호: 323, 스피드 종족값: 40. 챔피언스 실수치 — 무보정: 60, 준속: 92, 최속: 101, 준속+구애스카프: 138, 최속+구애스카프: 151."
+  },
+  {
+    "id": "pkmn-107",
+    "title": "메가폭타 (camerupt-mega) (#323) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/323?form=camerupt-mega",
+    "content": "포켓몬: 메가폭타 (camerupt-mega), 도감번호: 323, 스피드 종족값: 40. 메가진화 개체(도구 착용 불가·스카프 미적용) — 무보정: 60, 준속: 92, 최속: 101."
+  },
+  {
+    "id": "pkmn-108",
+    "title": "코터스 (#324) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/324",
+    "content": "포켓몬: 코터스, 도감번호: 324, 스피드 종족값: 20. 챔피언스 실수치 — 무보정: 40, 준속: 72, 최속: 79, 준속+구애스카프: 108, 최속+구애스카프: 118."
+  },
+  {
+    "id": "pkmn-109",
+    "title": "파비코리 (#334) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/334",
+    "content": "포켓몬: 파비코리, 도감번호: 334, 스피드 종족값: 80. 챔피언스 실수치 — 무보정: 100, 준속: 132, 최속: 145, 준속+구애스카프: 198, 최속+구애스카프: 217."
+  },
+  {
+    "id": "pkmn-110",
+    "title": "메가파비코리 (altaria-mega) (#334) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/334?form=altaria-mega",
+    "content": "포켓몬: 메가파비코리 (altaria-mega), 도감번호: 334, 스피드 종족값: 80. 메가진화 개체(도구 착용 불가·스카프 미적용) — 무보정: 100, 준속: 132, 최속: 145."
+  },
+  {
+    "id": "pkmn-111",
+    "title": "밀로틱 (#350) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/350",
+    "content": "포켓몬: 밀로틱, 도감번호: 350, 스피드 종족값: 81. 챔피언스 실수치 — 무보정: 101, 준속: 133, 최속: 146, 준속+구애스카프: 199, 최속+구애스카프: 219."
+  },
+  {
+    "id": "pkmn-112",
+    "title": "캐스퐁 (#351) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/351",
+    "content": "포켓몬: 캐스퐁, 도감번호: 351, 스피드 종족값: 70. 챔피언스 실수치 — 무보정: 90, 준속: 122, 최속: 134, 준속+구애스카프: 183, 최속+구애스카프: 201."
+  },
+  {
+    "id": "pkmn-113",
+    "title": "다크펫 (#354) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/354",
+    "content": "포켓몬: 다크펫, 도감번호: 354, 스피드 종족값: 65. 챔피언스 실수치 — 무보정: 85, 준속: 117, 최속: 128, 준속+구애스카프: 175, 최속+구애스카프: 192."
+  },
+  {
+    "id": "pkmn-114",
+    "title": "메가다크펫 (banette-mega) (#354) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/354?form=banette-mega",
+    "content": "포켓몬: 메가다크펫 (banette-mega), 도감번호: 354, 스피드 종족값: 65. 메가진화 개체(도구 착용 불가·스카프 미적용) — 무보정: 85, 준속: 117, 최속: 128."
+  },
+  {
+    "id": "pkmn-115",
+    "title": "치렁 (#358) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/358",
+    "content": "포켓몬: 치렁, 도감번호: 358, 스피드 종족값: 65. 챔피언스 실수치 — 무보정: 85, 준속: 117, 최속: 128, 준속+구애스카프: 175, 최속+구애스카프: 192."
+  },
+  {
+    "id": "pkmn-116",
+    "title": "메가치렁 (chimecho-mega) (#358) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/358?form=chimecho-mega",
+    "content": "포켓몬: 메가치렁 (chimecho-mega), 도감번호: 358, 스피드 종족값: 65. 메가진화 개체(도구 착용 불가·스카프 미적용) — 무보정: 85, 준속: 117, 최속: 128."
+  },
+  {
+    "id": "pkmn-117",
+    "title": "앱솔 (#359) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/359",
+    "content": "포켓몬: 앱솔, 도감번호: 359, 스피드 종족값: 75. 챔피언스 실수치 — 무보정: 95, 준속: 127, 최속: 139, 준속+구애스카프: 190, 최속+구애스카프: 208."
+  },
+  {
+    "id": "pkmn-118",
+    "title": "메가앱솔 (absol-mega) (#359) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/359?form=absol-mega",
+    "content": "포켓몬: 메가앱솔 (absol-mega), 도감번호: 359, 스피드 종족값: 75. 메가진화 개체(도구 착용 불가·스카프 미적용) — 무보정: 95, 준속: 127, 최속: 139."
+  },
+  {
+    "id": "pkmn-119",
+    "title": "메가앱솔Z (absol-mega-z) (#359) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/359?form=absol-mega-z",
+    "content": "포켓몬: 메가앱솔Z (absol-mega-z), 도감번호: 359, 스피드 종족값: 75. 메가진화 개체(도구 착용 불가·스카프 미적용) — 무보정: 95, 준속: 127, 최속: 139."
+  },
+  {
+    "id": "pkmn-120",
+    "title": "얼음귀신 (#362) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/362",
+    "content": "포켓몬: 얼음귀신, 도감번호: 362, 스피드 종족값: 80. 챔피언스 실수치 — 무보정: 100, 준속: 132, 최속: 145, 준속+구애스카프: 198, 최속+구애스카프: 217."
+  },
+  {
+    "id": "pkmn-121",
+    "title": "메가얼음귀신 (glalie-mega) (#362) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/362?form=glalie-mega",
+    "content": "포켓몬: 메가얼음귀신 (glalie-mega), 도감번호: 362, 스피드 종족값: 80. 메가진화 개체(도구 착용 불가·스카프 미적용) — 무보정: 100, 준속: 132, 최속: 145."
+  },
+  {
+    "id": "pkmn-122",
+    "title": "보만다 (#373) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/373",
+    "content": "포켓몬: 보만다, 도감번호: 373, 스피드 종족값: 100. 챔피언스 실수치 — 무보정: 120, 준속: 152, 최속: 167, 준속+구애스카프: 228, 최속+구애스카프: 250."
+  },
+  {
+    "id": "pkmn-123",
+    "title": "메가보만다 (salamence-mega) (#373) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/373?form=salamence-mega",
+    "content": "포켓몬: 메가보만다 (salamence-mega), 도감번호: 373, 스피드 종족값: 100. 메가진화 개체(도구 착용 불가·스카프 미적용) — 무보정: 120, 준속: 152, 최속: 167."
+  },
+  {
+    "id": "pkmn-124",
+    "title": "메타그로스 (#376) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/376",
+    "content": "포켓몬: 메타그로스, 도감번호: 376, 스피드 종족값: 70. 챔피언스 실수치 — 무보정: 90, 준속: 122, 최속: 134, 준속+구애스카프: 183, 최속+구애스카프: 201."
+  },
+  {
+    "id": "pkmn-125",
+    "title": "메가메타그로스 (metagross-mega) (#376) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/376?form=metagross-mega",
+    "content": "포켓몬: 메가메타그로스 (metagross-mega), 도감번호: 376, 스피드 종족값: 70. 메가진화 개체(도구 착용 불가·스카프 미적용) — 무보정: 90, 준속: 122, 최속: 134."
+  },
+  {
+    "id": "pkmn-126",
+    "title": "토대부기 (#389) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/389",
+    "content": "포켓몬: 토대부기, 도감번호: 389, 스피드 종족값: 56. 챔피언스 실수치 — 무보정: 76, 준속: 108, 최속: 118, 준속+구애스카프: 162, 최속+구애스카프: 177."
+  },
+  {
+    "id": "pkmn-127",
+    "title": "초염몽 (#392) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/392",
+    "content": "포켓몬: 초염몽, 도감번호: 392, 스피드 종족값: 108. 챔피언스 실수치 — 무보정: 128, 준속: 160, 최속: 176, 준속+구애스카프: 240, 최속+구애스카프: 264."
+  },
+  {
+    "id": "pkmn-128",
+    "title": "엠페르트 (#395) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/395",
+    "content": "포켓몬: 엠페르트, 도감번호: 395, 스피드 종족값: 60. 챔피언스 실수치 — 무보정: 80, 준속: 112, 최속: 123, 준속+구애스카프: 168, 최속+구애스카프: 184."
+  },
+  {
+    "id": "pkmn-129",
+    "title": "찌르호크 (#398) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/398",
+    "content": "포켓몬: 찌르호크, 도감번호: 398, 스피드 종족값: 100. 챔피언스 실수치 — 무보정: 120, 준속: 152, 최속: 167, 준속+구애스카프: 228, 최속+구애스카프: 250."
+  },
+  {
+    "id": "pkmn-130",
+    "title": "메가찌르호크 (staraptor-mega) (#398) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/398?form=staraptor-mega",
+    "content": "포켓몬: 메가찌르호크 (staraptor-mega), 도감번호: 398, 스피드 종족값: 100. 메가진화 개체(도구 착용 불가·스카프 미적용) — 무보정: 120, 준속: 152, 최속: 167."
+  },
+  {
+    "id": "pkmn-131",
+    "title": "렌트라 (#405) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/405",
+    "content": "포켓몬: 렌트라, 도감번호: 405, 스피드 종족값: 70. 챔피언스 실수치 — 무보정: 90, 준속: 122, 최속: 134, 준속+구애스카프: 183, 최속+구애스카프: 201."
+  },
+  {
+    "id": "pkmn-132",
+    "title": "로즈레이드 (#407) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/407",
+    "content": "포켓몬: 로즈레이드, 도감번호: 407, 스피드 종족값: 90. 챔피언스 실수치 — 무보정: 110, 준속: 142, 최속: 156, 준속+구애스카프: 213, 최속+구애스카프: 234."
+  },
+  {
+    "id": "pkmn-133",
+    "title": "램펄드 (#409) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/409",
+    "content": "포켓몬: 램펄드, 도감번호: 409, 스피드 종족값: 58. 챔피언스 실수치 — 무보정: 78, 준속: 110, 최속: 121, 준속+구애스카프: 165, 최속+구애스카프: 181."
+  },
+  {
+    "id": "pkmn-134",
+    "title": "바리톱스 (#411) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/411",
+    "content": "포켓몬: 바리톱스, 도감번호: 411, 스피드 종족값: 30. 챔피언스 실수치 — 무보정: 50, 준속: 82, 최속: 90, 준속+구애스카프: 123, 최속+구애스카프: 135."
+  },
+  {
+    "id": "pkmn-135",
+    "title": "이어롭 (#428) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/428",
+    "content": "포켓몬: 이어롭, 도감번호: 428, 스피드 종족값: 105. 챔피언스 실수치 — 무보정: 125, 준속: 157, 최속: 172, 준속+구애스카프: 235, 최속+구애스카프: 258."
+  },
+  {
+    "id": "pkmn-136",
+    "title": "메가이어롭 (lopunny-mega) (#428) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/428?form=lopunny-mega",
+    "content": "포켓몬: 메가이어롭 (lopunny-mega), 도감번호: 428, 스피드 종족값: 105. 메가진화 개체(도구 착용 불가·스카프 미적용) — 무보정: 125, 준속: 157, 최속: 172."
+  },
+  {
+    "id": "pkmn-137",
+    "title": "화강돌 (#442) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/442",
+    "content": "포켓몬: 화강돌, 도감번호: 442, 스피드 종족값: 35. 챔피언스 실수치 — 무보정: 55, 준속: 87, 최속: 95, 준속+구애스카프: 130, 최속+구애스카프: 142."
+  },
+  {
+    "id": "pkmn-138",
+    "title": "한카리아스 (#445) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/445",
+    "content": "포켓몬: 한카리아스, 도감번호: 445, 스피드 종족값: 102. 챔피언스 실수치 — 무보정: 122, 준속: 154, 최속: 169, 준속+구애스카프: 231, 최속+구애스카프: 253."
+  },
+  {
+    "id": "pkmn-139",
+    "title": "메가한카리아스 (garchomp-mega) (#445) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/445?form=garchomp-mega",
+    "content": "포켓몬: 메가한카리아스 (garchomp-mega), 도감번호: 445, 스피드 종족값: 102. 메가진화 개체(도구 착용 불가·스카프 미적용) — 무보정: 122, 준속: 154, 최속: 169."
+  },
+  {
+    "id": "pkmn-140",
+    "title": "메가한카리아스Z (garchomp-mega-z) (#445) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/445?form=garchomp-mega-z",
+    "content": "포켓몬: 메가한카리아스Z (garchomp-mega-z), 도감번호: 445, 스피드 종족값: 102. 메가진화 개체(도구 착용 불가·스카프 미적용) — 무보정: 122, 준속: 154, 최속: 169."
+  },
+  {
+    "id": "pkmn-141",
+    "title": "루카리오 (#448) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/448",
+    "content": "포켓몬: 루카리오, 도감번호: 448, 스피드 종족값: 90. 챔피언스 실수치 — 무보정: 110, 준속: 142, 최속: 156, 준속+구애스카프: 213, 최속+구애스카프: 234."
+  },
+  {
+    "id": "pkmn-142",
+    "title": "메가루카리오 (lucario-mega) (#448) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/448?form=lucario-mega",
+    "content": "포켓몬: 메가루카리오 (lucario-mega), 도감번호: 448, 스피드 종족값: 90. 메가진화 개체(도구 착용 불가·스카프 미적용) — 무보정: 110, 준속: 142, 최속: 156."
+  },
+  {
+    "id": "pkmn-143",
+    "title": "메가루카리오Z (lucario-mega-z) (#448) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/448?form=lucario-mega-z",
+    "content": "포켓몬: 메가루카리오Z (lucario-mega-z), 도감번호: 448, 스피드 종족값: 90. 메가진화 개체(도구 착용 불가·스카프 미적용) — 무보정: 110, 준속: 142, 최속: 156."
+  },
+  {
+    "id": "pkmn-144",
+    "title": "하마돈 (#450) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/450",
+    "content": "포켓몬: 하마돈, 도감번호: 450, 스피드 종족값: 47. 챔피언스 실수치 — 무보정: 67, 준속: 99, 최속: 108, 준속+구애스카프: 148, 최속+구애스카프: 162."
+  },
+  {
+    "id": "pkmn-145",
+    "title": "독개굴 (#454) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/454",
+    "content": "포켓몬: 독개굴, 도감번호: 454, 스피드 종족값: 85. 챔피언스 실수치 — 무보정: 105, 준속: 137, 최속: 150, 준속+구애스카프: 205, 최속+구애스카프: 225."
+  },
+  {
+    "id": "pkmn-146",
+    "title": "눈설왕 (#460) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/460",
+    "content": "포켓몬: 눈설왕, 도감번호: 460, 스피드 종족값: 60. 챔피언스 실수치 — 무보정: 80, 준속: 112, 최속: 123, 준속+구애스카프: 168, 최속+구애스카프: 184."
+  },
+  {
+    "id": "pkmn-147",
+    "title": "메가눈설왕 (abomasnow-mega) (#460) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/460?form=abomasnow-mega",
+    "content": "포켓몬: 메가눈설왕 (abomasnow-mega), 도감번호: 460, 스피드 종족값: 60. 메가진화 개체(도구 착용 불가·스카프 미적용) — 무보정: 80, 준속: 112, 최속: 123."
+  },
+  {
+    "id": "pkmn-148",
+    "title": "포푸니라 (#461) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/461",
+    "content": "포켓몬: 포푸니라, 도감번호: 461, 스피드 종족값: 125. 챔피언스 실수치 — 무보정: 145, 준속: 177, 최속: 194, 준속+구애스카프: 265, 최속+구애스카프: 291."
+  },
+  {
+    "id": "pkmn-149",
+    "title": "거대코뿌리 (#464) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/464",
+    "content": "포켓몬: 거대코뿌리, 도감번호: 464, 스피드 종족값: 40. 챔피언스 실수치 — 무보정: 60, 준속: 92, 최속: 101, 준속+구애스카프: 138, 최속+구애스카프: 151."
+  },
+  {
+    "id": "pkmn-150",
+    "title": "리피아 (#470) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/470",
+    "content": "포켓몬: 리피아, 도감번호: 470, 스피드 종족값: 95. 챔피언스 실수치 — 무보정: 115, 준속: 147, 최속: 161, 준속+구애스카프: 220, 최속+구애스카프: 241."
+  },
+  {
+    "id": "pkmn-151",
+    "title": "글레이시아 (#471) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/471",
+    "content": "포켓몬: 글레이시아, 도감번호: 471, 스피드 종족값: 65. 챔피언스 실수치 — 무보정: 85, 준속: 117, 최속: 128, 준속+구애스카프: 175, 최속+구애스카프: 192."
+  },
+  {
+    "id": "pkmn-152",
+    "title": "글라이온 (#472) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/472",
+    "content": "포켓몬: 글라이온, 도감번호: 472, 스피드 종족값: 95. 챔피언스 실수치 — 무보정: 115, 준속: 147, 최속: 161, 준속+구애스카프: 220, 최속+구애스카프: 241."
+  },
+  {
+    "id": "pkmn-153",
+    "title": "맘모꾸리 (#473) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/473",
+    "content": "포켓몬: 맘모꾸리, 도감번호: 473, 스피드 종족값: 80. 챔피언스 실수치 — 무보정: 100, 준속: 132, 최속: 145, 준속+구애스카프: 198, 최속+구애스카프: 217."
+  },
+  {
+    "id": "pkmn-154",
+    "title": "엘레이드 (#475) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/475",
+    "content": "포켓몬: 엘레이드, 도감번호: 475, 스피드 종족값: 80. 챔피언스 실수치 — 무보정: 100, 준속: 132, 최속: 145, 준속+구애스카프: 198, 최속+구애스카프: 217."
+  },
+  {
+    "id": "pkmn-155",
+    "title": "메가엘레이드 (gallade-mega) (#475) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/475?form=gallade-mega",
+    "content": "포켓몬: 메가엘레이드 (gallade-mega), 도감번호: 475, 스피드 종족값: 80. 메가진화 개체(도구 착용 불가·스카프 미적용) — 무보정: 100, 준속: 132, 최속: 145."
+  },
+  {
+    "id": "pkmn-156",
+    "title": "눈여아 (#478) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/478",
+    "content": "포켓몬: 눈여아, 도감번호: 478, 스피드 종족값: 110. 챔피언스 실수치 — 무보정: 130, 준속: 162, 최속: 178, 준속+구애스카프: 243, 최속+구애스카프: 267."
+  },
+  {
+    "id": "pkmn-157",
+    "title": "로토무 (#479) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/479",
+    "content": "포켓몬: 로토무, 도감번호: 479, 스피드 종족값: 91. 챔피언스 실수치 — 무보정: 111, 준속: 143, 최속: 157, 준속+구애스카프: 214, 최속+구애스카프: 235."
+  },
+  {
+    "id": "pkmn-158",
+    "title": "로토무 (히트) (rotom-heat) (#479) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/479?form=rotom-heat",
+    "content": "포켓몬: 로토무 (히트) (rotom-heat), 도감번호: 479, 스피드 종족값: 91. 챔피언스 실수치 — 무보정: 111, 준속: 143, 최속: 157, 준속+구애스카프: 214, 최속+구애스카프: 235."
+  },
+  {
+    "id": "pkmn-159",
+    "title": "로토무 (워시) (rotom-wash) (#479) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/479?form=rotom-wash",
+    "content": "포켓몬: 로토무 (워시) (rotom-wash), 도감번호: 479, 스피드 종족값: 91. 챔피언스 실수치 — 무보정: 111, 준속: 143, 최속: 157, 준속+구애스카프: 214, 최속+구애스카프: 235."
+  },
+  {
+    "id": "pkmn-160",
+    "title": "로토무 (프로스트) (rotom-frost) (#479) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/479?form=rotom-frost",
+    "content": "포켓몬: 로토무 (프로스트) (rotom-frost), 도감번호: 479, 스피드 종족값: 91. 챔피언스 실수치 — 무보정: 111, 준속: 143, 최속: 157, 준속+구애스카프: 214, 최속+구애스카프: 235."
+  },
+  {
+    "id": "pkmn-161",
+    "title": "로토무 (팬) (rotom-fan) (#479) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/479?form=rotom-fan",
+    "content": "포켓몬: 로토무 (팬) (rotom-fan), 도감번호: 479, 스피드 종족값: 91. 챔피언스 실수치 — 무보정: 111, 준속: 143, 최속: 157, 준속+구애스카프: 214, 최속+구애스카프: 235."
+  },
+  {
+    "id": "pkmn-162",
+    "title": "로토무 (컷) (rotom-mow) (#479) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/479?form=rotom-mow",
+    "content": "포켓몬: 로토무 (컷) (rotom-mow), 도감번호: 479, 스피드 종족값: 91. 챔피언스 실수치 — 무보정: 111, 준속: 143, 최속: 157, 준속+구애스카프: 214, 최속+구애스카프: 235."
+  },
+  {
+    "id": "pkmn-163",
+    "title": "샤로다 (#497) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/497",
+    "content": "포켓몬: 샤로다, 도감번호: 497, 스피드 종족값: 113. 챔피언스 실수치 — 무보정: 133, 준속: 165, 최속: 181, 준속+구애스카프: 247, 최속+구애스카프: 271."
+  },
+  {
+    "id": "pkmn-164",
+    "title": "염무왕 (#500) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/500",
+    "content": "포켓몬: 염무왕, 도감번호: 500, 스피드 종족값: 65. 챔피언스 실수치 — 무보정: 85, 준속: 117, 최속: 128, 준속+구애스카프: 175, 최속+구애스카프: 192."
+  },
+  {
+    "id": "pkmn-165",
+    "title": "메가염무왕 (emboar-mega) (#500) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/500?form=emboar-mega",
+    "content": "포켓몬: 메가염무왕 (emboar-mega), 도감번호: 500, 스피드 종족값: 65. 메가진화 개체(도구 착용 불가·스카프 미적용) — 무보정: 85, 준속: 117, 최속: 128."
+  },
+  {
+    "id": "pkmn-166",
+    "title": "대검귀 (#503) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/503",
+    "content": "포켓몬: 대검귀, 도감번호: 503, 스피드 종족값: 70. 챔피언스 실수치 — 무보정: 90, 준속: 122, 최속: 134, 준속+구애스카프: 183, 최속+구애스카프: 201."
+  },
+  {
+    "id": "pkmn-167",
+    "title": "대검귀 (히스이) (samurott-hisui) (#503) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/503?form=samurott-hisui",
+    "content": "포켓몬: 대검귀 (히스이) (samurott-hisui), 도감번호: 503, 스피드 종족값: 70. 챔피언스 실수치 — 무보정: 90, 준속: 122, 최속: 134, 준속+구애스카프: 183, 최속+구애스카프: 201."
+  },
+  {
+    "id": "pkmn-168",
+    "title": "보르그 (#505) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/505",
+    "content": "포켓몬: 보르그, 도감번호: 505, 스피드 종족값: 77. 챔피언스 실수치 — 무보정: 97, 준속: 129, 최속: 141, 준속+구애스카프: 193, 최속+구애스카프: 211."
+  },
+  {
+    "id": "pkmn-169",
+    "title": "레파르다스 (#510) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/510",
+    "content": "포켓몬: 레파르다스, 도감번호: 510, 스피드 종족값: 106. 챔피언스 실수치 — 무보정: 126, 준속: 158, 최속: 173, 준속+구애스카프: 237, 최속+구애스카프: 259."
+  },
+  {
+    "id": "pkmn-170",
+    "title": "야나키 (#512) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/512",
+    "content": "포켓몬: 야나키, 도감번호: 512, 스피드 종족값: 101. 챔피언스 실수치 — 무보정: 121, 준속: 153, 최속: 168, 준속+구애스카프: 229, 최속+구애스카프: 252."
+  },
+  {
+    "id": "pkmn-171",
+    "title": "바오키 (#514) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/514",
+    "content": "포켓몬: 바오키, 도감번호: 514, 스피드 종족값: 101. 챔피언스 실수치 — 무보정: 121, 준속: 153, 최속: 168, 준속+구애스카프: 229, 최속+구애스카프: 252."
+  },
+  {
+    "id": "pkmn-172",
+    "title": "앗차키 (#516) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/516",
+    "content": "포켓몬: 앗차키, 도감번호: 516, 스피드 종족값: 101. 챔피언스 실수치 — 무보정: 121, 준속: 153, 최속: 168, 준속+구애스카프: 229, 최속+구애스카프: 252."
+  },
+  {
+    "id": "pkmn-173",
+    "title": "몽얌나 (#518) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/518",
+    "content": "포켓몬: 몽얌나, 도감번호: 518, 스피드 종족값: 29. 챔피언스 실수치 — 무보정: 49, 준속: 81, 최속: 89, 준속+구애스카프: 121, 최속+구애스카프: 133."
+  },
+  {
+    "id": "pkmn-174",
+    "title": "몰드류 (#530) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/530",
+    "content": "포켓몬: 몰드류, 도감번호: 530, 스피드 종족값: 88. 챔피언스 실수치 — 무보정: 108, 준속: 140, 최속: 154, 준속+구애스카프: 210, 최속+구애스카프: 231."
+  },
+  {
+    "id": "pkmn-175",
+    "title": "메가몰드류 (excadrill-mega) (#530) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/530?form=excadrill-mega",
+    "content": "포켓몬: 메가몰드류 (excadrill-mega), 도감번호: 530, 스피드 종족값: 88. 메가진화 개체(도구 착용 불가·스카프 미적용) — 무보정: 108, 준속: 140, 최속: 154."
+  },
+  {
+    "id": "pkmn-176",
+    "title": "다부니 (#531) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/531",
+    "content": "포켓몬: 다부니, 도감번호: 531, 스피드 종족값: 50. 챔피언스 실수치 — 무보정: 70, 준속: 102, 최속: 112, 준속+구애스카프: 153, 최속+구애스카프: 168."
+  },
+  {
+    "id": "pkmn-177",
+    "title": "메가다부니 (audino-mega) (#531) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/531?form=audino-mega",
+    "content": "포켓몬: 메가다부니 (audino-mega), 도감번호: 531, 스피드 종족값: 50. 메가진화 개체(도구 착용 불가·스카프 미적용) — 무보정: 70, 준속: 102, 최속: 112."
+  },
+  {
+    "id": "pkmn-178",
+    "title": "노보청 (#534) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/534",
+    "content": "포켓몬: 노보청, 도감번호: 534, 스피드 종족값: 45. 챔피언스 실수치 — 무보정: 65, 준속: 97, 최속: 106, 준속+구애스카프: 145, 최속+구애스카프: 159."
+  },
+  {
+    "id": "pkmn-179",
+    "title": "펜드라 (#545) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/545",
+    "content": "포켓몬: 펜드라, 도감번호: 545, 스피드 종족값: 112. 챔피언스 실수치 — 무보정: 132, 준속: 164, 최속: 180, 준속+구애스카프: 246, 최속+구애스카프: 270."
+  },
+  {
+    "id": "pkmn-180",
+    "title": "메가펜드라 (scolipede-mega) (#545) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/545?form=scolipede-mega",
+    "content": "포켓몬: 메가펜드라 (scolipede-mega), 도감번호: 545, 스피드 종족값: 112. 메가진화 개체(도구 착용 불가·스카프 미적용) — 무보정: 132, 준속: 164, 최속: 180."
+  },
+  {
+    "id": "pkmn-181",
+    "title": "엘풍 (#547) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/547",
+    "content": "포켓몬: 엘풍, 도감번호: 547, 스피드 종족값: 116. 챔피언스 실수치 — 무보정: 136, 준속: 168, 최속: 184, 준속+구애스카프: 252, 최속+구애스카프: 276."
+  },
+  {
+    "id": "pkmn-182",
+    "title": "배쓰나이 (#550) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/550",
+    "content": "포켓몬: 배쓰나이, 도감번호: 550, 스피드 종족값: 98. 챔피언스 실수치 — 무보정: 118, 준속: 150, 최속: 165, 준속+구애스카프: 225, 최속+구애스카프: 247."
+  },
+  {
+    "id": "pkmn-183",
+    "title": "악비아르 (#553) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/553",
+    "content": "포켓몬: 악비아르, 도감번호: 553, 스피드 종족값: 92. 챔피언스 실수치 — 무보정: 112, 준속: 144, 최속: 158, 준속+구애스카프: 216, 최속+구애스카프: 237."
+  },
+  {
+    "id": "pkmn-184",
+    "title": "곤율거니 (#560) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/560",
+    "content": "포켓몬: 곤율거니, 도감번호: 560, 스피드 종족값: 58. 챔피언스 실수치 — 무보정: 78, 준속: 110, 최속: 121, 준속+구애스카프: 165, 최속+구애스카프: 181."
+  },
+  {
+    "id": "pkmn-185",
+    "title": "메가곤율거니 (scrafty-mega) (#560) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/560?form=scrafty-mega",
+    "content": "포켓몬: 메가곤율거니 (scrafty-mega), 도감번호: 560, 스피드 종족값: 58. 메가진화 개체(도구 착용 불가·스카프 미적용) — 무보정: 78, 준속: 110, 최속: 121."
+  },
+  {
+    "id": "pkmn-186",
+    "title": "데스니칸 (#563) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/563",
+    "content": "포켓몬: 데스니칸, 도감번호: 563, 스피드 종족값: 30. 챔피언스 실수치 — 무보정: 50, 준속: 82, 최속: 90, 준속+구애스카프: 123, 최속+구애스카프: 135."
+  },
+  {
+    "id": "pkmn-187",
+    "title": "더스트나 (#569) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/569",
+    "content": "포켓몬: 더스트나, 도감번호: 569, 스피드 종족값: 75. 챔피언스 실수치 — 무보정: 95, 준속: 127, 최속: 139, 준속+구애스카프: 190, 최속+구애스카프: 208."
+  },
+  {
+    "id": "pkmn-188",
+    "title": "조로아크 (#571) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/571",
+    "content": "포켓몬: 조로아크, 도감번호: 571, 스피드 종족값: 105. 챔피언스 실수치 — 무보정: 125, 준속: 157, 최속: 172, 준속+구애스카프: 235, 최속+구애스카프: 258."
+  },
+  {
+    "id": "pkmn-189",
+    "title": "조로아크 (히스이) (zoroark-hisui) (#571) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/571?form=zoroark-hisui",
+    "content": "포켓몬: 조로아크 (히스이) (zoroark-hisui), 도감번호: 571, 스피드 종족값: 105. 챔피언스 실수치 — 무보정: 125, 준속: 157, 최속: 172, 준속+구애스카프: 235, 최속+구애스카프: 258."
+  },
+  {
+    "id": "pkmn-190",
+    "title": "란쿨루스 (#579) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/579",
+    "content": "포켓몬: 란쿨루스, 도감번호: 579, 스피드 종족값: 30. 챔피언스 실수치 — 무보정: 50, 준속: 82, 최속: 90, 준속+구애스카프: 123, 최속+구애스카프: 135."
+  },
+  {
+    "id": "pkmn-191",
+    "title": "배바닐라 (#584) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/584",
+    "content": "포켓몬: 배바닐라, 도감번호: 584, 스피드 종족값: 79. 챔피언스 실수치 — 무보정: 99, 준속: 131, 최속: 144, 준속+구애스카프: 196, 최속+구애스카프: 216."
+  },
+  {
+    "id": "pkmn-192",
+    "title": "에몽가 (#587) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/587",
+    "content": "포켓몬: 에몽가, 도감번호: 587, 스피드 종족값: 103. 챔피언스 실수치 — 무보정: 123, 준속: 155, 최속: 170, 준속+구애스카프: 232, 최속+구애스카프: 255."
+  },
+  {
+    "id": "pkmn-193",
+    "title": "저리더프 (#604) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/604",
+    "content": "포켓몬: 저리더프, 도감번호: 604, 스피드 종족값: 50. 챔피언스 실수치 — 무보정: 70, 준속: 102, 최속: 112, 준속+구애스카프: 153, 최속+구애스카프: 168."
+  },
+  {
+    "id": "pkmn-194",
+    "title": "메가저리더프 (eelektross-mega) (#604) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/604?form=eelektross-mega",
+    "content": "포켓몬: 메가저리더프 (eelektross-mega), 도감번호: 604, 스피드 종족값: 50. 메가진화 개체(도구 착용 불가·스카프 미적용) — 무보정: 70, 준속: 102, 최속: 112."
+  },
+  {
+    "id": "pkmn-195",
+    "title": "샹델라 (#609) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/609",
+    "content": "포켓몬: 샹델라, 도감번호: 609, 스피드 종족값: 80. 챔피언스 실수치 — 무보정: 100, 준속: 132, 최속: 145, 준속+구애스카프: 198, 최속+구애스카프: 217."
+  },
+  {
+    "id": "pkmn-196",
+    "title": "메가샹델라 (chandelure-mega) (#609) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/609?form=chandelure-mega",
+    "content": "포켓몬: 메가샹델라 (chandelure-mega), 도감번호: 609, 스피드 종족값: 80. 메가진화 개체(도구 착용 불가·스카프 미적용) — 무보정: 100, 준속: 132, 최속: 145."
+  },
+  {
+    "id": "pkmn-197",
+    "title": "툰베어 (#614) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/614",
+    "content": "포켓몬: 툰베어, 도감번호: 614, 스피드 종족값: 50. 챔피언스 실수치 — 무보정: 70, 준속: 102, 최속: 112, 준속+구애스카프: 153, 최속+구애스카프: 168."
+  },
+  {
+    "id": "pkmn-198",
+    "title": "메더 (#618) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/618",
+    "content": "포켓몬: 메더, 도감번호: 618, 스피드 종족값: 32. 챔피언스 실수치 — 무보정: 52, 준속: 84, 최속: 92, 준속+구애스카프: 126, 최속+구애스카프: 138."
+  },
+  {
+    "id": "pkmn-199",
+    "title": "메더 (가라르) (stunfisk-galar) (#618) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/618?form=stunfisk-galar",
+    "content": "포켓몬: 메더 (가라르) (stunfisk-galar), 도감번호: 618, 스피드 종족값: 32. 챔피언스 실수치 — 무보정: 52, 준속: 84, 최속: 92, 준속+구애스카프: 126, 최속+구애스카프: 138."
+  },
+  {
+    "id": "pkmn-200",
+    "title": "골루그 (#623) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/623",
+    "content": "포켓몬: 골루그, 도감번호: 623, 스피드 종족값: 55. 챔피언스 실수치 — 무보정: 75, 준속: 107, 최속: 117, 준속+구애스카프: 160, 최속+구애스카프: 175."
+  },
+  {
+    "id": "pkmn-201",
+    "title": "메가골루그 (golurk-mega) (#623) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/623?form=golurk-mega",
+    "content": "포켓몬: 메가골루그 (golurk-mega), 도감번호: 623, 스피드 종족값: 55. 메가진화 개체(도구 착용 불가·스카프 미적용) — 무보정: 75, 준속: 107, 최속: 117."
+  },
+  {
+    "id": "pkmn-202",
+    "title": "삼삼드래 (#635) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/635",
+    "content": "포켓몬: 삼삼드래, 도감번호: 635, 스피드 종족값: 98. 챔피언스 실수치 — 무보정: 118, 준속: 150, 최속: 165, 준속+구애스카프: 225, 최속+구애스카프: 247."
+  },
+  {
+    "id": "pkmn-203",
+    "title": "불카모스 (#637) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/637",
+    "content": "포켓몬: 불카모스, 도감번호: 637, 스피드 종족값: 100. 챔피언스 실수치 — 무보정: 120, 준속: 152, 최속: 167, 준속+구애스카프: 228, 최속+구애스카프: 250."
+  },
+  {
+    "id": "pkmn-204",
+    "title": "브리가론 (#652) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/652",
+    "content": "포켓몬: 브리가론, 도감번호: 652, 스피드 종족값: 64. 챔피언스 실수치 — 무보정: 84, 준속: 116, 최속: 127, 준속+구애스카프: 174, 최속+구애스카프: 190."
+  },
+  {
+    "id": "pkmn-205",
+    "title": "메가브리가론 (chesnaught-mega) (#652) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/652?form=chesnaught-mega",
+    "content": "포켓몬: 메가브리가론 (chesnaught-mega), 도감번호: 652, 스피드 종족값: 64. 메가진화 개체(도구 착용 불가·스카프 미적용) — 무보정: 84, 준속: 116, 최속: 127."
+  },
+  {
+    "id": "pkmn-206",
+    "title": "마폭시 (#655) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/655",
+    "content": "포켓몬: 마폭시, 도감번호: 655, 스피드 종족값: 104. 챔피언스 실수치 — 무보정: 124, 준속: 156, 최속: 171, 준속+구애스카프: 234, 최속+구애스카프: 256."
+  },
+  {
+    "id": "pkmn-207",
+    "title": "메가마폭시 (delphox-mega) (#655) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/655?form=delphox-mega",
+    "content": "포켓몬: 메가마폭시 (delphox-mega), 도감번호: 655, 스피드 종족값: 104. 메가진화 개체(도구 착용 불가·스카프 미적용) — 무보정: 124, 준속: 156, 최속: 171."
+  },
+  {
+    "id": "pkmn-208",
+    "title": "개굴닌자 (#658) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/658",
+    "content": "포켓몬: 개굴닌자, 도감번호: 658, 스피드 종족값: 122. 챔피언스 실수치 — 무보정: 142, 준속: 174, 최속: 191, 준속+구애스카프: 261, 최속+구애스카프: 286."
+  },
+  {
+    "id": "pkmn-209",
+    "title": "메가개굴닌자 (greninja-mega) (#658) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/658?form=greninja-mega",
+    "content": "포켓몬: 메가개굴닌자 (greninja-mega), 도감번호: 658, 스피드 종족값: 122. 메가진화 개체(도구 착용 불가·스카프 미적용) — 무보정: 142, 준속: 174, 최속: 191."
+  },
+  {
+    "id": "pkmn-210",
+    "title": "파르토 (#660) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/660",
+    "content": "포켓몬: 파르토, 도감번호: 660, 스피드 종족값: 78. 챔피언스 실수치 — 무보정: 98, 준속: 130, 최속: 143, 준속+구애스카프: 195, 최속+구애스카프: 214."
+  },
+  {
+    "id": "pkmn-211",
+    "title": "파이어로 (#663) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/663",
+    "content": "포켓몬: 파이어로, 도감번호: 663, 스피드 종족값: 126. 챔피언스 실수치 — 무보정: 146, 준속: 178, 최속: 195, 준속+구애스카프: 267, 최속+구애스카프: 292."
+  },
+  {
+    "id": "pkmn-212",
+    "title": "비비용 (#666) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/666",
+    "content": "포켓몬: 비비용, 도감번호: 666, 스피드 종족값: 89. 챔피언스 실수치 — 무보정: 109, 준속: 141, 최속: 155, 준속+구애스카프: 211, 최속+구애스카프: 232."
+  },
+  {
+    "id": "pkmn-213",
+    "title": "화염레오 (#668) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/668",
+    "content": "포켓몬: 화염레오, 도감번호: 668, 스피드 종족값: 106. 챔피언스 실수치 — 무보정: 126, 준속: 158, 최속: 173, 준속+구애스카프: 237, 최속+구애스카프: 259."
+  },
+  {
+    "id": "pkmn-214",
+    "title": "메가화염레오 (pyroar-mega) (#668) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/668?form=pyroar-mega",
+    "content": "포켓몬: 메가화염레오 (pyroar-mega), 도감번호: 668, 스피드 종족값: 106. 메가진화 개체(도구 착용 불가·스카프 미적용) — 무보정: 126, 준속: 158, 최속: 173."
+  },
+  {
+    "id": "pkmn-215",
+    "title": "플라베베 (#669) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/669",
+    "content": "포켓몬: 플라베베, 도감번호: 669, 스피드 종족값: 42. 챔피언스 실수치 — 무보정: 62, 준속: 94, 최속: 103, 준속+구애스카프: 141, 최속+구애스카프: 154."
+  },
+  {
+    "id": "pkmn-216",
+    "title": "플라엣테 (#670) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/670",
+    "content": "포켓몬: 플라엣테, 도감번호: 670, 스피드 종족값: 52. 챔피언스 실수치 — 무보정: 72, 준속: 104, 최속: 114, 준속+구애스카프: 156, 최속+구애스카프: 171."
+  },
+  {
+    "id": "pkmn-217",
+    "title": "플라엣테(영원의 꽃) (floette-eternal) (#670) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/670?form=floette-eternal",
+    "content": "포켓몬: 플라엣테(영원의 꽃) (floette-eternal), 도감번호: 670, 스피드 종족값: 52. 챔피언스 실수치 — 무보정: 72, 준속: 104, 최속: 114, 준속+구애스카프: 156, 최속+구애스카프: 171."
+  },
+  {
+    "id": "pkmn-218",
+    "title": "메가 플라엣테(영원의 꽃) (floette-eternal-mega) (#670) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/670?form=floette-eternal-mega",
+    "content": "포켓몬: 메가 플라엣테(영원의 꽃) (floette-eternal-mega), 도감번호: 670, 스피드 종족값: 52. 메가진화 개체(도구 착용 불가·스카프 미적용) — 무보정: 72, 준속: 104, 최속: 114."
+  },
+  {
+    "id": "pkmn-219",
+    "title": "플라제스 (#671) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/671",
+    "content": "포켓몬: 플라제스, 도감번호: 671, 스피드 종족값: 75. 챔피언스 실수치 — 무보정: 95, 준속: 127, 최속: 139, 준속+구애스카프: 190, 최속+구애스카프: 208."
+  },
+  {
+    "id": "pkmn-220",
+    "title": "부란다 (#675) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/675",
+    "content": "포켓몬: 부란다, 도감번호: 675, 스피드 종족값: 58. 챔피언스 실수치 — 무보정: 78, 준속: 110, 최속: 121, 준속+구애스카프: 165, 최속+구애스카프: 181."
+  },
+  {
+    "id": "pkmn-221",
+    "title": "트리미앙 (#676) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/676",
+    "content": "포켓몬: 트리미앙, 도감번호: 676, 스피드 종족값: 102. 챔피언스 실수치 — 무보정: 122, 준속: 154, 최속: 169, 준속+구애스카프: 231, 최속+구애스카프: 253."
+  },
+  {
+    "id": "pkmn-222",
+    "title": "냐오닉스 (#678) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/678",
+    "content": "포켓몬: 냐오닉스, 도감번호: 678, 스피드 종족값: 104. 챔피언스 실수치 — 무보정: 124, 준속: 156, 최속: 171, 준속+구애스카프: 234, 최속+구애스카프: 256."
+  },
+  {
+    "id": "pkmn-223",
+    "title": "메가냐오닉스 (meowstic-mega) (#678) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/678?form=meowstic-mega",
+    "content": "포켓몬: 메가냐오닉스 (meowstic-mega), 도감번호: 678, 스피드 종족값: 104. 메가진화 개체(도구 착용 불가·스카프 미적용) — 무보정: 124, 준속: 156, 최속: 171."
+  },
+  {
+    "id": "pkmn-224",
+    "title": "킬가르도 (#681) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/681",
+    "content": "포켓몬: 킬가르도, 도감번호: 681, 스피드 종족값: 60. 챔피언스 실수치 — 무보정: 80, 준속: 112, 최속: 123, 준속+구애스카프: 168, 최속+구애스카프: 184."
+  },
+  {
+    "id": "pkmn-225",
+    "title": "프레프티르 (#683) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/683",
+    "content": "포켓몬: 프레프티르, 도감번호: 683, 스피드 종족값: 29. 챔피언스 실수치 — 무보정: 49, 준속: 81, 최속: 89, 준속+구애스카프: 121, 최속+구애스카프: 133."
+  },
+  {
+    "id": "pkmn-226",
+    "title": "나루림 (#685) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/685",
+    "content": "포켓몬: 나루림, 도감번호: 685, 스피드 종족값: 72. 챔피언스 실수치 — 무보정: 92, 준속: 124, 최속: 136, 준속+구애스카프: 186, 최속+구애스카프: 204."
+  },
+  {
+    "id": "pkmn-227",
+    "title": "칼라마네로 (#687) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/687",
+    "content": "포켓몬: 칼라마네로, 도감번호: 687, 스피드 종족값: 73. 챔피언스 실수치 — 무보정: 93, 준속: 125, 최속: 137, 준속+구애스카프: 187, 최속+구애스카프: 205."
+  },
+  {
+    "id": "pkmn-228",
+    "title": "메가칼라마네로 (malamar-mega) (#687) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/687?form=malamar-mega",
+    "content": "포켓몬: 메가칼라마네로 (malamar-mega), 도감번호: 687, 스피드 종족값: 73. 메가진화 개체(도구 착용 불가·스카프 미적용) — 무보정: 93, 준속: 125, 최속: 137."
+  },
+  {
+    "id": "pkmn-229",
+    "title": "거북손데스 (#689) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/689",
+    "content": "포켓몬: 거북손데스, 도감번호: 689, 스피드 종족값: 68. 챔피언스 실수치 — 무보정: 88, 준속: 120, 최속: 132, 준속+구애스카프: 180, 최속+구애스카프: 198."
+  },
+  {
+    "id": "pkmn-230",
+    "title": "메가거북손데스 (barbaracle-mega) (#689) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/689?form=barbaracle-mega",
+    "content": "포켓몬: 메가거북손데스 (barbaracle-mega), 도감번호: 689, 스피드 종족값: 68. 메가진화 개체(도구 착용 불가·스카프 미적용) — 무보정: 88, 준속: 120, 최속: 132."
+  },
+  {
+    "id": "pkmn-231",
+    "title": "드래캄 (#691) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/691",
+    "content": "포켓몬: 드래캄, 도감번호: 691, 스피드 종족값: 44. 챔피언스 실수치 — 무보정: 64, 준속: 96, 최속: 105, 준속+구애스카프: 144, 최속+구애스카프: 157."
+  },
+  {
+    "id": "pkmn-232",
+    "title": "메가드래캄 (dragalge-mega) (#691) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/691?form=dragalge-mega",
+    "content": "포켓몬: 메가드래캄 (dragalge-mega), 도감번호: 691, 스피드 종족값: 44. 메가진화 개체(도구 착용 불가·스카프 미적용) — 무보정: 64, 준속: 96, 최속: 105."
+  },
+  {
+    "id": "pkmn-233",
+    "title": "블로스터 (#693) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/693",
+    "content": "포켓몬: 블로스터, 도감번호: 693, 스피드 종족값: 59. 챔피언스 실수치 — 무보정: 79, 준속: 111, 최속: 122, 준속+구애스카프: 166, 최속+구애스카프: 183."
+  },
+  {
+    "id": "pkmn-234",
+    "title": "일레도리자드 (#695) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/695",
+    "content": "포켓몬: 일레도리자드, 도감번호: 695, 스피드 종족값: 109. 챔피언스 실수치 — 무보정: 129, 준속: 161, 최속: 177, 준속+구애스카프: 241, 최속+구애스카프: 265."
+  },
+  {
+    "id": "pkmn-235",
+    "title": "견고라스 (#697) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/697",
+    "content": "포켓몬: 견고라스, 도감번호: 697, 스피드 종족값: 71. 챔피언스 실수치 — 무보정: 91, 준속: 123, 최속: 135, 준속+구애스카프: 184, 최속+구애스카프: 202."
+  },
+  {
+    "id": "pkmn-236",
+    "title": "아마루르가 (#699) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/699",
+    "content": "포켓몬: 아마루르가, 도감번호: 699, 스피드 종족값: 58. 챔피언스 실수치 — 무보정: 78, 준속: 110, 최속: 121, 준속+구애스카프: 165, 최속+구애스카프: 181."
+  },
+  {
+    "id": "pkmn-237",
+    "title": "님피아 (#700) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/700",
+    "content": "포켓몬: 님피아, 도감번호: 700, 스피드 종족값: 60. 챔피언스 실수치 — 무보정: 80, 준속: 112, 최속: 123, 준속+구애스카프: 168, 최속+구애스카프: 184."
+  },
+  {
+    "id": "pkmn-238",
+    "title": "루차불 (#701) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/701",
+    "content": "포켓몬: 루차불, 도감번호: 701, 스피드 종족값: 118. 챔피언스 실수치 — 무보정: 138, 준속: 170, 최속: 187, 준속+구애스카프: 255, 최속+구애스카프: 280."
+  },
+  {
+    "id": "pkmn-239",
+    "title": "메가루차불 (hawlucha-mega) (#701) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/701?form=hawlucha-mega",
+    "content": "포켓몬: 메가루차불 (hawlucha-mega), 도감번호: 701, 스피드 종족값: 118. 메가진화 개체(도구 착용 불가·스카프 미적용) — 무보정: 138, 준속: 170, 최속: 187."
+  },
+  {
+    "id": "pkmn-240",
+    "title": "데덴네 (#702) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/702",
+    "content": "포켓몬: 데덴네, 도감번호: 702, 스피드 종족값: 101. 챔피언스 실수치 — 무보정: 121, 준속: 153, 최속: 168, 준속+구애스카프: 229, 최속+구애스카프: 252."
+  },
+  {
+    "id": "pkmn-241",
+    "title": "미끄래곤 (#706) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/706",
+    "content": "포켓몬: 미끄래곤, 도감번호: 706, 스피드 종족값: 80. 챔피언스 실수치 — 무보정: 100, 준속: 132, 최속: 145, 준속+구애스카프: 198, 최속+구애스카프: 217."
+  },
+  {
+    "id": "pkmn-242",
+    "title": "미끄래곤 (히스이) (goodra-hisui) (#706) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/706?form=goodra-hisui",
+    "content": "포켓몬: 미끄래곤 (히스이) (goodra-hisui), 도감번호: 706, 스피드 종족값: 80. 챔피언스 실수치 — 무보정: 100, 준속: 132, 최속: 145, 준속+구애스카프: 198, 최속+구애스카프: 217."
+  },
+  {
+    "id": "pkmn-243",
+    "title": "클레피 (#707) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/707",
+    "content": "포켓몬: 클레피, 도감번호: 707, 스피드 종족값: 75. 챔피언스 실수치 — 무보정: 95, 준속: 127, 최속: 139, 준속+구애스카프: 190, 최속+구애스카프: 208."
+  },
+  {
+    "id": "pkmn-244",
+    "title": "대로트 (#709) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/709",
+    "content": "포켓몬: 대로트, 도감번호: 709, 스피드 종족값: 56. 챔피언스 실수치 — 무보정: 76, 준속: 108, 최속: 118, 준속+구애스카프: 162, 최속+구애스카프: 177."
+  },
+  {
+    "id": "pkmn-245",
+    "title": "펌킨인 (#711) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/711",
+    "content": "포켓몬: 펌킨인, 도감번호: 711, 스피드 종족값: 84. 챔피언스 실수치 — 무보정: 104, 준속: 136, 최속: 149, 준속+구애스카프: 204, 최속+구애스카프: 223."
+  },
+  {
+    "id": "pkmn-246",
+    "title": "크레베이스 (#713) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/713",
+    "content": "포켓몬: 크레베이스, 도감번호: 713, 스피드 종족값: 28. 챔피언스 실수치 — 무보정: 48, 준속: 80, 최속: 88, 준속+구애스카프: 120, 최속+구애스카프: 132."
+  },
+  {
+    "id": "pkmn-247",
+    "title": "크레베이스 (히스이) (avalugg-hisui) (#713) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/713?form=avalugg-hisui",
+    "content": "포켓몬: 크레베이스 (히스이) (avalugg-hisui), 도감번호: 713, 스피드 종족값: 28. 챔피언스 실수치 — 무보정: 48, 준속: 80, 최속: 88, 준속+구애스카프: 120, 최속+구애스카프: 132."
+  },
+  {
+    "id": "pkmn-248",
+    "title": "음번 (#715) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/715",
+    "content": "포켓몬: 음번, 도감번호: 715, 스피드 종족값: 123. 챔피언스 실수치 — 무보정: 143, 준속: 175, 최속: 192, 준속+구애스카프: 262, 최속+구애스카프: 288."
+  },
+  {
+    "id": "pkmn-249",
+    "title": "모크나이퍼 (#724) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/724",
+    "content": "포켓몬: 모크나이퍼, 도감번호: 724, 스피드 종족값: 70. 챔피언스 실수치 — 무보정: 90, 준속: 122, 최속: 134, 준속+구애스카프: 183, 최속+구애스카프: 201."
+  },
+  {
+    "id": "pkmn-250",
+    "title": "모크나이퍼 (히스이) (decidueye-hisui) (#724) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/724?form=decidueye-hisui",
+    "content": "포켓몬: 모크나이퍼 (히스이) (decidueye-hisui), 도감번호: 724, 스피드 종족값: 70. 챔피언스 실수치 — 무보정: 90, 준속: 122, 최속: 134, 준속+구애스카프: 183, 최속+구애스카프: 201."
+  },
+  {
+    "id": "pkmn-251",
+    "title": "어흥염 (#727) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/727",
+    "content": "포켓몬: 어흥염, 도감번호: 727, 스피드 종족값: 60. 챔피언스 실수치 — 무보정: 80, 준속: 112, 최속: 123, 준속+구애스카프: 168, 최속+구애스카프: 184."
+  },
+  {
+    "id": "pkmn-252",
+    "title": "누리레느 (#730) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/730",
+    "content": "포켓몬: 누리레느, 도감번호: 730, 스피드 종족값: 60. 챔피언스 실수치 — 무보정: 80, 준속: 112, 최속: 123, 준속+구애스카프: 168, 최속+구애스카프: 184."
+  },
+  {
+    "id": "pkmn-253",
+    "title": "왕큰부리 (#733) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/733",
+    "content": "포켓몬: 왕큰부리, 도감번호: 733, 스피드 종족값: 60. 챔피언스 실수치 — 무보정: 80, 준속: 112, 최속: 123, 준속+구애스카프: 168, 최속+구애스카프: 184."
+  },
+  {
+    "id": "pkmn-254",
+    "title": "투구뿌논 (#738) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/738",
+    "content": "포켓몬: 투구뿌논, 도감번호: 738, 스피드 종족값: 43. 챔피언스 실수치 — 무보정: 63, 준속: 95, 최속: 104, 준속+구애스카프: 142, 최속+구애스카프: 156."
+  },
+  {
+    "id": "pkmn-255",
+    "title": "모단단게 (#740) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/740",
+    "content": "포켓몬: 모단단게, 도감번호: 740, 스피드 종족값: 43. 챔피언스 실수치 — 무보정: 63, 준속: 95, 최속: 104, 준속+구애스카프: 142, 최속+구애스카프: 156."
+  },
+  {
+    "id": "pkmn-256",
+    "title": "메가모단단게 (crabominable-mega) (#740) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/740?form=crabominable-mega",
+    "content": "포켓몬: 메가모단단게 (crabominable-mega), 도감번호: 740, 스피드 종족값: 43. 메가진화 개체(도구 착용 불가·스카프 미적용) — 무보정: 63, 준속: 95, 최속: 104."
+  },
+  {
+    "id": "pkmn-257",
+    "title": "루가루암 (#745) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/745",
+    "content": "포켓몬: 루가루암, 도감번호: 745, 스피드 종족값: 112. 챔피언스 실수치 — 무보정: 132, 준속: 164, 최속: 180, 준속+구애스카프: 246, 최속+구애스카프: 270."
+  },
+  {
+    "id": "pkmn-258",
+    "title": "루가루간 (한밤의 모습) (lycanroc-midnight) (#745) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/745?form=lycanroc-midnight",
+    "content": "포켓몬: 루가루간 (한밤의 모습) (lycanroc-midnight), 도감번호: 745, 스피드 종족값: 112. 챔피언스 실수치 — 무보정: 132, 준속: 164, 최속: 180, 준속+구애스카프: 246, 최속+구애스카프: 270."
+  },
+  {
+    "id": "pkmn-259",
+    "title": "루가루간 (황혼의 모습) (lycanroc-dusk) (#745) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/745?form=lycanroc-dusk",
+    "content": "포켓몬: 루가루간 (황혼의 모습) (lycanroc-dusk), 도감번호: 745, 스피드 종족값: 112. 챔피언스 실수치 — 무보정: 132, 준속: 164, 최속: 180, 준속+구애스카프: 246, 최속+구애스카프: 270."
+  },
+  {
+    "id": "pkmn-260",
+    "title": "더시마사리 (#748) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/748",
+    "content": "포켓몬: 더시마사리, 도감번호: 748, 스피드 종족값: 35. 챔피언스 실수치 — 무보정: 55, 준속: 87, 최속: 95, 준속+구애스카프: 130, 최속+구애스카프: 142."
+  },
+  {
+    "id": "pkmn-261",
+    "title": "만마드 (#750) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/750",
+    "content": "포켓몬: 만마드, 도감번호: 750, 스피드 종족값: 35. 챔피언스 실수치 — 무보정: 55, 준속: 87, 최속: 95, 준속+구애스카프: 130, 최속+구애스카프: 142."
+  },
+  {
+    "id": "pkmn-262",
+    "title": "깨비물거미 (#752) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/752",
+    "content": "포켓몬: 깨비물거미, 도감번호: 752, 스피드 종족값: 42. 챔피언스 실수치 — 무보정: 62, 준속: 94, 최속: 103, 준속+구애스카프: 141, 최속+구애스카프: 154."
+  },
+  {
+    "id": "pkmn-263",
+    "title": "염뉴트 (#758) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/758",
+    "content": "포켓몬: 염뉴트, 도감번호: 758, 스피드 종족값: 117. 챔피언스 실수치 — 무보정: 137, 준속: 169, 최속: 185, 준속+구애스카프: 253, 최속+구애스카프: 277."
+  },
+  {
+    "id": "pkmn-264",
+    "title": "달코퀸 (#763) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/763",
+    "content": "포켓몬: 달코퀸, 도감번호: 763, 스피드 종족값: 72. 챔피언스 실수치 — 무보정: 92, 준속: 124, 최속: 136, 준속+구애스카프: 186, 최속+구애스카프: 204."
+  },
+  {
+    "id": "pkmn-265",
+    "title": "하랑우탄 (#765) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/765",
+    "content": "포켓몬: 하랑우탄, 도감번호: 765, 스피드 종족값: 60. 챔피언스 실수치 — 무보정: 80, 준속: 112, 최속: 123, 준속+구애스카프: 168, 최속+구애스카프: 184."
+  },
+  {
+    "id": "pkmn-266",
+    "title": "내던숭이 (#766) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/766",
+    "content": "포켓몬: 내던숭이, 도감번호: 766, 스피드 종족값: 80. 챔피언스 실수치 — 무보정: 100, 준속: 132, 최속: 145, 준속+구애스카프: 198, 최속+구애스카프: 217."
+  },
+  {
+    "id": "pkmn-267",
+    "title": "갑주무사 (#768) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/768",
+    "content": "포켓몬: 갑주무사, 도감번호: 768, 스피드 종족값: 40. 챔피언스 실수치 — 무보정: 60, 준속: 92, 최속: 101, 준속+구애스카프: 138, 최속+구애스카프: 151."
+  },
+  {
+    "id": "pkmn-268",
+    "title": "메가갑주무사 (golisopod-mega) (#768) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/768?form=golisopod-mega",
+    "content": "포켓몬: 메가갑주무사 (golisopod-mega), 도감번호: 768, 스피드 종족값: 40. 메가진화 개체(도구 착용 불가·스카프 미적용) — 무보정: 60, 준속: 92, 최속: 101."
+  },
+  {
+    "id": "pkmn-269",
+    "title": "따라큐 (#778) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/778",
+    "content": "포켓몬: 따라큐, 도감번호: 778, 스피드 종족값: 96. 챔피언스 실수치 — 무보정: 116, 준속: 148, 최속: 162, 준속+구애스카프: 222, 최속+구애스카프: 243."
+  },
+  {
+    "id": "pkmn-270",
+    "title": "할비롱 (#780) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/780",
+    "content": "포켓몬: 할비롱, 도감번호: 780, 스피드 종족값: 36. 챔피언스 실수치 — 무보정: 56, 준속: 88, 최속: 96, 준속+구애스카프: 132, 최속+구애스카프: 144."
+  },
+  {
+    "id": "pkmn-271",
+    "title": "메가할비롱 (drampa-mega) (#780) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/780?form=drampa-mega",
+    "content": "포켓몬: 메가할비롱 (drampa-mega), 도감번호: 780, 스피드 종족값: 36. 메가진화 개체(도구 착용 불가·스카프 미적용) — 무보정: 56, 준속: 88, 최속: 96."
+  },
+  {
+    "id": "pkmn-272",
+    "title": "짜랑고우거 (#784) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/784",
+    "content": "포켓몬: 짜랑고우거, 도감번호: 784, 스피드 종족값: 85. 챔피언스 실수치 — 무보정: 105, 준속: 137, 최속: 150, 준속+구애스카프: 205, 최속+구애스카프: 225."
+  },
+  {
+    "id": "pkmn-273",
+    "title": "고릴타 (#812) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/812",
+    "content": "포켓몬: 고릴타, 도감번호: 812, 스피드 종족값: 85. 챔피언스 실수치 — 무보정: 105, 준속: 137, 최속: 150, 준속+구애스카프: 205, 최속+구애스카프: 225."
+  },
+  {
+    "id": "pkmn-274",
+    "title": "에이스번 (#815) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/815",
+    "content": "포켓몬: 에이스번, 도감번호: 815, 스피드 종족값: 119. 챔피언스 실수치 — 무보정: 139, 준속: 171, 최속: 188, 준속+구애스카프: 256, 최속+구애스카프: 282."
+  },
+  {
+    "id": "pkmn-275",
+    "title": "인텔리레온 (#818) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/818",
+    "content": "포켓몬: 인텔리레온, 도감번호: 818, 스피드 종족값: 120. 챔피언스 실수치 — 무보정: 140, 준속: 172, 최속: 189, 준속+구애스카프: 258, 최속+구애스카프: 283."
+  },
+  {
+    "id": "pkmn-276",
+    "title": "아머까오 (#823) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/823",
+    "content": "포켓몬: 아머까오, 도감번호: 823, 스피드 종족값: 67. 챔피언스 실수치 — 무보정: 87, 준속: 119, 최속: 130, 준속+구애스카프: 178, 최속+구애스카프: 195."
+  },
+  {
+    "id": "pkmn-277",
+    "title": "애프룡 (#841) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/841",
+    "content": "포켓몬: 애프룡, 도감번호: 841, 스피드 종족값: 70. 챔피언스 실수치 — 무보정: 90, 준속: 122, 최속: 134, 준속+구애스카프: 183, 최속+구애스카프: 201."
+  },
+  {
+    "id": "pkmn-278",
+    "title": "단지래플 (#842) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/842",
+    "content": "포켓몬: 단지래플, 도감번호: 842, 스피드 종족값: 30. 챔피언스 실수치 — 무보정: 50, 준속: 82, 최속: 90, 준속+구애스카프: 123, 최속+구애스카프: 135."
+  },
+  {
+    "id": "pkmn-279",
+    "title": "사다이사 (#844) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/844",
+    "content": "포켓몬: 사다이사, 도감번호: 844, 스피드 종족값: 71. 챔피언스 실수치 — 무보정: 91, 준속: 123, 최속: 135, 준속+구애스카프: 184, 최속+구애스카프: 202."
+  },
+  {
+    "id": "pkmn-280",
+    "title": "다태우지네 (#851) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/851",
+    "content": "포켓몬: 다태우지네, 도감번호: 851, 스피드 종족값: 65. 챔피언스 실수치 — 무보정: 85, 준속: 117, 최속: 128, 준속+구애스카프: 175, 최속+구애스카프: 192."
+  },
+  {
+    "id": "pkmn-281",
+    "title": "포트데스 (#855) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/855",
+    "content": "포켓몬: 포트데스, 도감번호: 855, 스피드 종족값: 70. 챔피언스 실수치 — 무보정: 90, 준속: 122, 최속: 134, 준속+구애스카프: 183, 최속+구애스카프: 201."
+  },
+  {
+    "id": "pkmn-282",
+    "title": "브리무음 (#858) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/858",
+    "content": "포켓몬: 브리무음, 도감번호: 858, 스피드 종족값: 29. 챔피언스 실수치 — 무보정: 49, 준속: 81, 최속: 89, 준속+구애스카프: 121, 최속+구애스카프: 133."
+  },
+  {
+    "id": "pkmn-283",
+    "title": "오롱털 (#861) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/861",
+    "content": "포켓몬: 오롱털, 도감번호: 861, 스피드 종족값: 60. 챔피언스 실수치 — 무보정: 80, 준속: 112, 최속: 123, 준속+구애스카프: 168, 최속+구애스카프: 184."
+  },
+  {
+    "id": "pkmn-284",
+    "title": "창파나이트 (#865) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/865",
+    "content": "포켓몬: 창파나이트, 도감번호: 865, 스피드 종족값: 65. 챔피언스 실수치 — 무보정: 85, 준속: 117, 최속: 128, 준속+구애스카프: 175, 최속+구애스카프: 192."
+  },
+  {
+    "id": "pkmn-285",
+    "title": "마임꽁꽁 (#866) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/866",
+    "content": "포켓몬: 마임꽁꽁, 도감번호: 866, 스피드 종족값: 70. 챔피언스 실수치 — 무보정: 90, 준속: 122, 최속: 134, 준속+구애스카프: 183, 최속+구애스카프: 201."
+  },
+  {
+    "id": "pkmn-286",
+    "title": "마휘핑 (#869) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/869",
+    "content": "포켓몬: 마휘핑, 도감번호: 869, 스피드 종족값: 64. 챔피언스 실수치 — 무보정: 84, 준속: 116, 최속: 127, 준속+구애스카프: 174, 최속+구애스카프: 190."
+  },
+  {
+    "id": "pkmn-287",
+    "title": "대여르 (#870) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/870",
+    "content": "포켓몬: 대여르, 도감번호: 870, 스피드 종족값: 75. 챔피언스 실수치 — 무보정: 95, 준속: 127, 최속: 139, 준속+구애스카프: 190, 최속+구애스카프: 208."
+  },
+  {
+    "id": "pkmn-288",
+    "title": "메가대여르 (falinks-mega) (#870) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/870?form=falinks-mega",
+    "content": "포켓몬: 메가대여르 (falinks-mega), 도감번호: 870, 스피드 종족값: 75. 메가진화 개체(도구 착용 불가·스카프 미적용) — 무보정: 95, 준속: 127, 최속: 139."
+  },
+  {
+    "id": "pkmn-289",
+    "title": "에써르 (#876) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/876",
+    "content": "포켓몬: 에써르, 도감번호: 876, 스피드 종족값: 95. 챔피언스 실수치 — 무보정: 115, 준속: 147, 최속: 161, 준속+구애스카프: 220, 최속+구애스카프: 241."
+  },
+  {
+    "id": "pkmn-290",
+    "title": "에써르 (암컷) (indeedee-female) (#876) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/876?form=indeedee-female",
+    "content": "포켓몬: 에써르 (암컷) (indeedee-female), 도감번호: 876, 스피드 종족값: 95. 챔피언스 실수치 — 무보정: 115, 준속: 147, 최속: 161, 준속+구애스카프: 220, 최속+구애스카프: 241."
+  },
+  {
+    "id": "pkmn-291",
+    "title": "모르페코 (#877) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/877",
+    "content": "포켓몬: 모르페코, 도감번호: 877, 스피드 종족값: 97. 챔피언스 실수치 — 무보정: 117, 준속: 149, 최속: 163, 준속+구애스카프: 223, 최속+구애스카프: 244."
+  },
+  {
+    "id": "pkmn-292",
+    "title": "드래펄트 (#887) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/887",
+    "content": "포켓몬: 드래펄트, 도감번호: 887, 스피드 종족값: 142. 챔피언스 실수치 — 무보정: 162, 준속: 194, 최속: 213, 준속+구애스카프: 291, 최속+구애스카프: 319."
+  },
+  {
+    "id": "pkmn-293",
+    "title": "신비록 (#899) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/899",
+    "content": "포켓몬: 신비록, 도감번호: 899, 스피드 종족값: 65. 챔피언스 실수치 — 무보정: 85, 준속: 117, 최속: 128, 준속+구애스카프: 175, 최속+구애스카프: 192."
+  },
+  {
+    "id": "pkmn-294",
+    "title": "사마자르 (#900) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/900",
+    "content": "포켓몬: 사마자르, 도감번호: 900, 스피드 종족값: 85. 챔피언스 실수치 — 무보정: 105, 준속: 137, 최속: 150, 준속+구애스카프: 205, 최속+구애스카프: 225."
+  },
+  {
+    "id": "pkmn-295",
+    "title": "대쓰여너 (#902) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/902",
+    "content": "포켓몬: 대쓰여너, 도감번호: 902, 스피드 종족값: 78. 챔피언스 실수치 — 무보정: 98, 준속: 130, 최속: 143, 준속+구애스카프: 195, 최속+구애스카프: 214."
+  },
+  {
+    "id": "pkmn-296",
+    "title": "대쓰여너 (암컷) (basculegion-female) (#902) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/902?form=basculegion-female",
+    "content": "포켓몬: 대쓰여너 (암컷) (basculegion-female), 도감번호: 902, 스피드 종족값: 78. 챔피언스 실수치 — 무보정: 98, 준속: 130, 최속: 143, 준속+구애스카프: 195, 최속+구애스카프: 214."
+  },
+  {
+    "id": "pkmn-297",
+    "title": "포푸니크 (#903) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/903",
+    "content": "포켓몬: 포푸니크, 도감번호: 903, 스피드 종족값: 120. 챔피언스 실수치 — 무보정: 140, 준속: 172, 최속: 189, 준속+구애스카프: 258, 최속+구애스카프: 283."
+  },
+  {
+    "id": "pkmn-298",
+    "title": "장침바루 (#904) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/904",
+    "content": "포켓몬: 장침바루, 도감번호: 904, 스피드 종족값: 85. 챔피언스 실수치 — 무보정: 105, 준속: 137, 최속: 150, 준속+구애스카프: 205, 최속+구애스카프: 225."
+  },
+  {
+    "id": "pkmn-299",
+    "title": "마스카나 (#908) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/908",
+    "content": "포켓몬: 마스카나, 도감번호: 908, 스피드 종족값: 123. 챔피언스 실수치 — 무보정: 143, 준속: 175, 최속: 192, 준속+구애스카프: 262, 최속+구애스카프: 288."
+  },
+  {
+    "id": "pkmn-300",
+    "title": "라우드본 (#911) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/911",
+    "content": "포켓몬: 라우드본, 도감번호: 911, 스피드 종족값: 66. 챔피언스 실수치 — 무보정: 86, 준속: 118, 최속: 129, 준속+구애스카프: 177, 최속+구애스카프: 193."
+  },
+  {
+    "id": "pkmn-301",
+    "title": "웨이니발 (#914) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/914",
+    "content": "포켓몬: 웨이니발, 도감번호: 914, 스피드 종족값: 85. 챔피언스 실수치 — 무보정: 105, 준속: 137, 최속: 150, 준속+구애스카프: 205, 최속+구애스카프: 225."
+  },
+  {
+    "id": "pkmn-302",
+    "title": "빠르모트 (#923) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/923",
+    "content": "포켓몬: 빠르모트, 도감번호: 923, 스피드 종족값: 105. 챔피언스 실수치 — 무보정: 125, 준속: 157, 최속: 172, 준속+구애스카프: 235, 최속+구애스카프: 258."
+  },
+  {
+    "id": "pkmn-303",
+    "title": "파밀리쥐 (#925) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/925",
+    "content": "포켓몬: 파밀리쥐, 도감번호: 925, 스피드 종족값: 111. 챔피언스 실수치 — 무보정: 131, 준속: 163, 최속: 179, 준속+구애스카프: 244, 최속+구애스카프: 268."
+  },
+  {
+    "id": "pkmn-304",
+    "title": "콜로솔트 (#934) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/934",
+    "content": "포켓몬: 콜로솔트, 도감번호: 934, 스피드 종족값: 35. 챔피언스 실수치 — 무보정: 55, 준속: 87, 최속: 95, 준속+구애스카프: 130, 최속+구애스카프: 142."
+  },
+  {
+    "id": "pkmn-305",
+    "title": "카디나르마 (#936) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/936",
+    "content": "포켓몬: 카디나르마, 도감번호: 936, 스피드 종족값: 75. 챔피언스 실수치 — 무보정: 95, 준속: 127, 최속: 139, 준속+구애스카프: 190, 최속+구애스카프: 208."
+  },
+  {
+    "id": "pkmn-306",
+    "title": "파라블레이즈 (#937) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/937",
+    "content": "포켓몬: 파라블레이즈, 도감번호: 937, 스피드 종족값: 85. 챔피언스 실수치 — 무보정: 105, 준속: 137, 최속: 150, 준속+구애스카프: 205, 최속+구애스카프: 225."
+  },
+  {
+    "id": "pkmn-307",
+    "title": "찌리배리 (#939) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/939",
+    "content": "포켓몬: 찌리배리, 도감번호: 939, 스피드 종족값: 45. 챔피언스 실수치 — 무보정: 65, 준속: 97, 최속: 106, 준속+구애스카프: 145, 최속+구애스카프: 159."
+  },
+  {
+    "id": "pkmn-308",
+    "title": "육파리 (#949) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/949",
+    "content": "포켓몬: 육파리, 도감번호: 949, 스피드 종족값: 100. 챔피언스 실수치 — 무보정: 120, 준속: 152, 최속: 167, 준속+구애스카프: 228, 최속+구애스카프: 250."
+  },
+  {
+    "id": "pkmn-309",
+    "title": "스코빌런 (#952) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/952",
+    "content": "포켓몬: 스코빌런, 도감번호: 952, 스피드 종족값: 75. 챔피언스 실수치 — 무보정: 95, 준속: 127, 최속: 139, 준속+구애스카프: 190, 최속+구애스카프: 208."
+  },
+  {
+    "id": "pkmn-310",
+    "title": "메가스코빌런 (scovillain-mega) (#952) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/952?form=scovillain-mega",
+    "content": "포켓몬: 메가스코빌런 (scovillain-mega), 도감번호: 952, 스피드 종족값: 75. 메가진화 개체(도구 착용 불가·스카프 미적용) — 무보정: 95, 준속: 127, 최속: 139."
+  },
+  {
+    "id": "pkmn-311",
+    "title": "클레스퍼트라 (#956) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/956",
+    "content": "포켓몬: 클레스퍼트라, 도감번호: 956, 스피드 종족값: 105. 챔피언스 실수치 — 무보정: 125, 준속: 157, 최속: 172, 준속+구애스카프: 235, 최속+구애스카프: 258."
+  },
+  {
+    "id": "pkmn-312",
+    "title": "두드리짱 (#959) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/959",
+    "content": "포켓몬: 두드리짱, 도감번호: 959, 스피드 종족값: 94. 챔피언스 실수치 — 무보정: 114, 준속: 146, 최속: 160, 준속+구애스카프: 219, 최속+구애스카프: 240."
+  },
+  {
+    "id": "pkmn-313",
+    "title": "돌핀맨 (#964) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/964",
+    "content": "포켓몬: 돌핀맨, 도감번호: 964, 스피드 종족값: 100. 챔피언스 실수치 — 무보정: 120, 준속: 152, 최속: 167, 준속+구애스카프: 228, 최속+구애스카프: 250."
+  },
+  {
+    "id": "pkmn-314",
+    "title": "꿈트렁 (#968) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/968",
+    "content": "포켓몬: 꿈트렁, 도감번호: 968, 스피드 종족값: 65. 챔피언스 실수치 — 무보정: 85, 준속: 117, 최속: 128, 준속+구애스카프: 175, 최속+구애스카프: 192."
+  },
+  {
+    "id": "pkmn-315",
+    "title": "킬라플로르 (#970) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/970",
+    "content": "포켓몬: 킬라플로르, 도감번호: 970, 스피드 종족값: 86. 챔피언스 실수치 — 무보정: 106, 준속: 138, 최속: 151, 준속+구애스카프: 207, 최속+구애스카프: 226."
+  },
+  {
+    "id": "pkmn-316",
+    "title": "메가킬라플로르 (glimmora-mega) (#970) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/970?form=glimmora-mega",
+    "content": "포켓몬: 메가킬라플로르 (glimmora-mega), 도감번호: 970, 스피드 종족값: 86. 메가진화 개체(도구 착용 불가·스카프 미적용) — 무보정: 106, 준속: 138, 최속: 151."
+  },
+  {
+    "id": "pkmn-317",
+    "title": "묘두기 (#972) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/972",
+    "content": "포켓몬: 묘두기, 도감번호: 972, 스피드 종족값: 68. 챔피언스 실수치 — 무보정: 88, 준속: 120, 최속: 132, 준속+구애스카프: 180, 최속+구애스카프: 198."
+  },
+  {
+    "id": "pkmn-318",
+    "title": "저승갓숭 (#979) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/979",
+    "content": "포켓몬: 저승갓숭, 도감번호: 979, 스피드 종족값: 90. 챔피언스 실수치 — 무보정: 110, 준속: 142, 최속: 156, 준속+구애스카프: 213, 최속+구애스카프: 234."
+  },
+  {
+    "id": "pkmn-319",
+    "title": "키키링 (#981) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/981",
+    "content": "포켓몬: 키키링, 도감번호: 981, 스피드 종족값: 60. 챔피언스 실수치 — 무보정: 80, 준속: 112, 최속: 123, 준속+구애스카프: 168, 최속+구애스카프: 184."
+  },
+  {
+    "id": "pkmn-320",
+    "title": "대도각참 (#983) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/983",
+    "content": "포켓몬: 대도각참, 도감번호: 983, 스피드 종족값: 50. 챔피언스 실수치 — 무보정: 70, 준속: 102, 최속: 112, 준속+구애스카프: 153, 최속+구애스카프: 168."
+  },
+  {
+    "id": "pkmn-321",
+    "title": "드닐레이브 (#998) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/998",
+    "content": "포켓몬: 드닐레이브, 도감번호: 998, 스피드 종족값: 87. 챔피언스 실수치 — 무보정: 107, 준속: 139, 최속: 152, 준속+구애스카프: 208, 최속+구애스카프: 228."
+  },
+  {
+    "id": "pkmn-322",
+    "title": "메가드닐레이브 (baxcalibur-mega) (#998) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/998?form=baxcalibur-mega",
+    "content": "포켓몬: 메가드닐레이브 (baxcalibur-mega), 도감번호: 998, 스피드 종족값: 87. 메가진화 개체(도구 착용 불가·스카프 미적용) — 무보정: 107, 준속: 139, 최속: 152."
+  },
+  {
+    "id": "pkmn-323",
+    "title": "타부자고 (#1000) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/1000",
+    "content": "포켓몬: 타부자고, 도감번호: 1000, 스피드 종족값: 84. 챔피언스 실수치 — 무보정: 104, 준속: 136, 최속: 149, 준속+구애스카프: 204, 최속+구애스카프: 223."
+  },
+  {
+    "id": "pkmn-324",
+    "title": "그우린차 (#1013) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/1013",
+    "content": "포켓몬: 그우린차, 도감번호: 1013, 스피드 종족값: 70. 챔피언스 실수치 — 무보정: 90, 준속: 122, 최속: 134, 준속+구애스카프: 183, 최속+구애스카프: 201."
+  },
+  {
+    "id": "pkmn-325",
+    "title": "브리두라스 (#1018) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/1018",
+    "content": "포켓몬: 브리두라스, 도감번호: 1018, 스피드 종족값: 85. 챔피언스 실수치 — 무보정: 105, 준속: 137, 최속: 150, 준속+구애스카프: 205, 최속+구애스카프: 225."
+  },
+  {
+    "id": "pkmn-326",
+    "title": "과미드라 (#1019) 스피드 데이터",
+    "source": "https://pkmnchamps.com/pokedex/1019",
+    "content": "포켓몬: 과미드라, 도감번호: 1019, 스피드 종족값: 44. 챔피언스 실수치 — 무보정: 64, 준속: 96, 최속: 105, 준속+구애스카프: 144, 최속+구애스카프: 157."
+  }
+]
