@@ -145,7 +145,7 @@ def crawl_pokemon_with_selenium():
     # 4. 브라우저 종료 및 JSON 파일 저장
     driver.quit()
 
-    output_filename = 'pokemon_stats_all.json'
+    output_filename = '../not_use/pokemon_stats_all.json'
     with open(output_filename, 'w', encoding='utf-8') as f:
         json.dump(results, f, ensure_ascii=False, indent=4)
 
