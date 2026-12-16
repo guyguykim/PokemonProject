@@ -45,7 +45,7 @@ _해당 챗봇이 특정 질문에 대한 매우 적절하고 적합한 답변(G
 ## 2. 지식 구축
 
 ### 2.1 수집한 데이터의 기본 정보
-- 데이터 원본 파일: `not_use/pokemon_stats_named2.json` (별도의 중간 산출물 `speed_docs.json`, `embedding_index.json` 없이 원본 스탯 데이터 기반 실시간 계산 구조로 구성)
+- 데이터 원본 파일: `not_use/pokemon_stats_named.json` (별도의 중간 산출물 `speed_docs.json`, `embedding_index.json` 없이 원본 스탯 데이터 기반 실시간 계산 구조로 구성)
 - 데이터를 구성하는 항목: 도감번호, 이름(`이름`, `display_name`), 폼(`폼`), 기본 종족값(`hp`, `atk`, `def`, `spa`, `spd`, `spe`, `total`), `url`
 - 데이터에 대한 출처: `https://pkmnchamps.com/pokedex`
 
